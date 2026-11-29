@@ -1,0 +1,182 @@
+name: bathWhile
+home: bath
+size:
+  width: 1120
+  height: 1080
+coord:
+  x: 0
+  y: 0
+  depth: 0
+objects:
+  bath:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/bathHuge.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 200
+      depth: 0
+    size:
+      width: 1000
+      height: 700
+    param:
+      name: bath
+  stream:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/stream.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 200
+      depth: 5
+    size:
+      width: 1000
+      height: 700
+    param:
+      name: stream
+  overpour:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/overpour.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 200
+      depth: 6
+    size:
+      width: 1000
+      height: 700
+    param:
+      name: overpour
+  bathFront:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/bathFront.png"
+        endless: True
+        time: 1
+    coord:
+      x: 0
+      y: 200
+      depth: 2
+    size:
+      width: 1000
+      height: 700
+    opaque: 0
+    param:
+      name: bathFront
+  water:
+    drawable: True
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/water.png"
+        endless: True
+        time: 1
+    coord:
+      x: 0
+      y: 260
+      depth: 1
+    size:
+      width: 1000
+      height: 700
+    opaque: 0
+    actions:
+      - increase
+      - isFull
+    startValue: 'empty'
+    valueStates:
+      - 'empty'
+      - 'low'
+      - 'middle'
+      - 'full'
+      - 'overpour'
+    param:
+      name: water
+    clickable: True
+
+description: 
+  data: "Папа хочет принять горячую ванну.\nНужно набрать воду, но важно не перелить через край!" 
+  input: "water - empty, low, middle,\nfull,overpour\n water.isFull - наполнена ли ванна\n water.increase - добавить воды в ванну"
+  output: "Ванна должна быть наполнена водой (water.isFull = True)"
+
+answer:
+  water.isFull: True
+
+rules:
+  increase:
+    0:
+      stream:
+        opaque: 255
+      time: 0
+    1:
+      own:
+        coord:
+          -y: 15
+      time: 1
+    2:
+      stream:
+        opaque: 0
+      time: 0
+  fullIncrease:
+    0:
+      overpour:
+        opaque: 255
+      time: 1
+
+nextMinigames:
+  Papa: 
+    - TV
+
+game:
+  start_state:
+    next_states:
+      - second_state
+    bath:
+      opaque: 255
+    bathFront:
+      opaque: 255
+    time: 1
+  second_state:
+    water:
+      opaque: 255
+    time: 0
+  end_state:
+    next_states:
+      - end2_state
+    water:
+      opaque: 0
+    overpour:
+      opaque: 0
+    time: 0.5
+  end2_state:
+    bath:
+      opaque: 0
+    bathFront:
+      opaque: 0
+    time: 1
+  reset_state:
+    bath:
+      opaque: 255
+    bathFront:
+      opaque: 255
+    water:
+      opaque: 255
+      coord:
+        y: 260
+    overpour:
+      opaque: 0
+    stream:
+      opaque: 0
+    time: 0.5

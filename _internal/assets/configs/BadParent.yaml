@@ -1,0 +1,18 @@
+room: parentsRoom
+drawable: True
+clickable: False
+coord:
+  x: 130
+  y: -60
+  depth: 3
+size:
+  width: 300
+  height: 250
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/bad_parent.png"
+    endless: True
+    time: 1
+param:
+  name: badParent

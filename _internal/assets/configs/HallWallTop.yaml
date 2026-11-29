@@ -1,0 +1,63 @@
+room: hall
+drawable: True
+clickable: False
+coord:
+  x: 0
+  y: -200
+  depth: 100
+size:
+  width: 10
+  height: 100
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wallTop.png"
+    endless: True
+    time: 1
+param:
+  name: "hallWallTop"
+copy:
+  1:
+    coord:
+      x: 0
+      y: -100
+  2:
+    coord:
+      x: 0
+      y: 000
+  3:
+    coord:
+      x: 0
+      y: 100
+  4:
+    coord:
+      x: 0
+      y: 200
+  5:
+    coord:
+      x: 0
+      y: 300
+  6:
+    coord:
+      x: 0
+      y: 400
+  7:
+    coord:
+      x: 0
+      y: 500
+  8:
+    coord:
+      x: 0
+      y: 600
+  9:
+    coord:
+      x: 0
+      y: 700
+  10:
+    coord:
+      x: 0
+      y: 800
+  11:
+    coord:
+      x: 0
+      y: 900

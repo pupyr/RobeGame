@@ -1,0 +1,21 @@
+room: hall
+drawable: True
+clickable: True
+coord:
+  x: 90
+  y: 450
+  depth: -18
+size:
+  width: 200
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/Papa.png"
+    endless: True
+    time: 1
+param:
+  name: Papa
+minigame:
+  Papa_answer
+stepPoint: 7

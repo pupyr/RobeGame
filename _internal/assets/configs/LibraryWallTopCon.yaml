@@ -1,0 +1,19 @@
+room: library
+drawable: True
+clickable: False
+coord:
+  x: 600
+  y: -205
+  depth: 110
+size:
+  width: 10
+  height: 10
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wallTopConnect.png"
+    endless: True
+    time: 1
+    inverse: True
+param:
+  name: "libraryWallConnect"

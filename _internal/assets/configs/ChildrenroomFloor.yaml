@@ -1,0 +1,18 @@
+room: childrenRoom
+drawable: True
+clickable: False
+coord:
+  x: 0
+  y: 0
+  depth: -10
+size:
+  width: 600
+  height: 400
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/floor.childrenRoom.png"
+    endless: True
+    time: 1
+param:
+  name: "childrenroomFloor"

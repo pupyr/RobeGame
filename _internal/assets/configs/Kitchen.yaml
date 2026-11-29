@@ -1,0 +1,8 @@
+name: kitchen
+size:
+  width: 600
+  height: 600
+coord:
+  x: 0
+  y: 0
+  depth: 11

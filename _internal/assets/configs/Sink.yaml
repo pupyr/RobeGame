@@ -1,0 +1,18 @@
+room: bathroom
+drawable: True
+clickable: False
+coord:
+  x: 300
+  y: -130
+  depth: 2
+size:
+  width: 300
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/sink.png"
+    endless: True
+    time: 1
+param:
+  name: sink

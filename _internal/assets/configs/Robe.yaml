@@ -1,0 +1,319 @@
+room: corridor
+drawable: True
+clickable: True
+textVisiable: True
+coord:
+  x: 150
+  y: 1300
+  depth: 100
+size:
+  width: 95
+  height: 140
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/Robe.png"
+    endless: True
+    time: 1
+  going_start_r:
+    imgs:
+      0: "assets/imgs/Robe.going.9.png"
+      1: "assets/imgs/Robe.going.1.png"
+    time: 0.3
+    next: going_r
+    endless: False
+  going_r:
+    imgs:
+      0: "assets/imgs/Robe.going.0.png"
+      1: "assets/imgs/Robe.going.3.png"
+      2: "assets/imgs/Robe.going.0.png"
+      3: "assets/imgs/Robe.going.10.png"
+      4: "assets/imgs/Robe.going.7.png"
+      5: "assets/imgs/Robe.going.10.png"
+      6: "assets/imgs/Robe.going.0.png"
+      7: "assets/imgs/Robe.going.3.png"
+      8: "assets/imgs/Robe.going.0.png"
+      9: "assets/imgs/Robe.going.10.png"
+      10: "assets/imgs/Robe.going.7.png"
+      11: "assets/imgs/Robe.going.10.png"
+    time: 2
+    next: going_r
+    endless: False
+  going_end_r:
+    imgs:
+      0: "assets/imgs/Robe.going.8.png"
+      1: "assets/imgs/Robe.going.9.png"
+    time: 0.3
+    next: default
+    endless: False
+  going_start_l:
+    imgs:
+      0: "assets/imgs/Robe.going.9.png"
+      1: "assets/imgs/Robe.going.1.png"
+    time: 0.3
+    next: going_l
+    endless: False
+    inverse: True
+  going_l:
+    imgs:
+      0: "assets/imgs/Robe.going.0.png"
+      1: "assets/imgs/Robe.going.3.png"
+      2: "assets/imgs/Robe.going.0.png"
+      3: "assets/imgs/Robe.going.10.png"
+      4: "assets/imgs/Robe.going.7.png"
+      5: "assets/imgs/Robe.going.10.png"
+      6: "assets/imgs/Robe.going.0.png"
+      7: "assets/imgs/Robe.going.3.png"
+      8: "assets/imgs/Robe.going.0.png"
+      9: "assets/imgs/Robe.going.10.png"
+      10: "assets/imgs/Robe.going.7.png"
+      11: "assets/imgs/Robe.going.10.png"
+    time: 2
+    next: going_l
+    endless: False
+    inverse: True
+  going_end_l:
+    imgs:
+      0: "assets/imgs/Robe.going.8.png"
+      1: "assets/imgs/Robe.going.9.png"
+    time: 0.3
+    next: default
+    endless: False
+    inverse: True
+  # going_start_d:
+  #   imgs:
+  #     0: "assets/imgs/Robe.going.down.0.png"
+  #     1: "assets/imgs/Robe.going.up.5.png"
+  #   time: 0.3
+  #   next: going_d
+  #   endless: False
+  going_d:
+    imgs:
+      0: "assets/imgs/Robe.going.down.0.png"
+      1: "assets/imgs/Robe.going.down.1.png"
+      2: "assets/imgs/Robe.going.down.2.png"
+      3: "assets/imgs/Robe.going.down.1.png"
+      4: "assets/imgs/Robe.going.down.0.png"
+      5: "assets/imgs/Robe.going.down.3.png"
+      6: "assets/imgs/Robe.going.down.4.png"
+      7: "assets/imgs/Robe.going.down.3.png"
+    endless: False
+    next: going_d
+    time: 2
+  # going_end_d:
+  #   imgs:
+  #     0: "assets/imgs/Robe.going.down.0.png"
+  #     1: "assets/imgs/Robe.going.1.png"
+  #   time: 0.3
+  #   next: default
+  #   endless: False
+  going_start_u:
+    imgs:
+      0: "assets/imgs/Robe.going.1.png"
+      1: "assets/imgs/Robe.going.up.5.png"
+    time: 0.3
+    next: going_u
+    endless: False
+  going_u:
+    imgs:
+      0: "assets/imgs/Robe.going.up.0.png"
+      1: "assets/imgs/Robe.going.up.1.png"
+      2: "assets/imgs/Robe.going.up.2.png"
+      3: "assets/imgs/Robe.going.up.1.png"
+      4: "assets/imgs/Robe.going.up.0.png"
+      5: "assets/imgs/Robe.going.up.3.png"
+      6: "assets/imgs/Robe.going.up.4.png"
+      7: "assets/imgs/Robe.going.up.3.png"
+    time: 2
+    next: going_u
+    endless: False
+  going_end_u:
+    imgs:
+      0: "assets/imgs/Robe.going.up.5.png"
+      1: "assets/imgs/Robe.going.1.png"
+    time: 0.3
+    next: default
+    endless: False
+stepPoints:
+  0:
+    room: 'corridor'
+    coord:
+      x: 150
+      y: 1600
+    neighbours:
+      - 1
+      - 6
+      - 7
+  1:
+    room: 'corridor'
+    coord:
+      x: 150
+      y: 1300
+    neighbours:
+      - 0
+      - 21
+      - 8
+  21:
+    room: 'corridor'
+    coord:
+      x: 150
+      y: 800
+    neighbours:
+      - 1
+      - 22
+      - 11
+  22:
+    room: 'corridor'
+    coord:
+      x: 150
+      y: 700
+    neighbours:
+      - 21
+      - 3
+      - 10
+  3:
+    room: 'corridor'
+    coord:
+      x: 150
+      y: 360
+    neighbours:
+      - 22
+      - 4
+      - 13
+      - 14
+  4:
+    room: 'corridor'
+    coord:
+      x: 150
+      y: -80
+    neighbours:
+      - 3
+      - 5
+      - 16
+  5:
+    room: 'bathroom'
+    coord:
+      x: 150
+      y: 0
+    neighbours:
+      - 4
+  6:
+    room: 'kitchen'
+    coord:
+      x: 250
+      y: 400
+    neighbours:
+      - 0
+  7:
+    room: 'hall'
+    coord:
+      x: 130
+      y: 800
+    neighbours:
+      - 0
+  8:
+    room: 'kitchen'
+    coord:
+      x: 30
+      y: 100
+    neighbours:
+      - 1
+      - 9
+  9:
+    room: 'kitchen'
+    coord:
+      x: 300
+      y: 100
+    neighbours:
+      - 8
+  10:
+    room: 'library'
+    coord:
+      x: 30
+      y: 0
+    neighbours:
+      - 22
+      - 101
+  101:
+    room: 'library'
+    coord:
+      x: 300
+      y: 0
+    neighbours:
+      - 10
+  11:
+    room: 'hall'
+    coord:
+      x: 430
+      y: 0
+    neighbours:
+      - 21
+      - 12
+  12:
+    room: 'hall'
+    coord:
+      x: 100
+      y: 0
+    neighbours:
+      - 11
+  13:
+    room: 'paentsRoom'
+    coord:
+      x: 0
+      y: 260
+    neighbours:
+      - 3
+  14:
+    room: 'childrenRoom'
+    coord:
+      x: 450
+      y: 160
+    neighbours:
+      - 3
+      - 15
+      - 141
+  141:
+    room: 'childrenRoom'
+    coord:
+      x: 450
+      y: 50
+    neighbours:
+      - 14
+  15:
+    room: 'childrenRoom'
+    coord:
+      x: 130
+      y: 160
+    neighbours:
+      - 14
+  16:
+    room: 'garden'
+    coord:
+      x: 450
+      y: 220
+    neighbours:
+      - 4
+      - 161
+  161:
+    room: 'garden'
+    coord:
+      x: 450
+      y: 0
+    neighbours:
+      - 16
+      - 162
+  162:
+    room: 'garden'
+    coord:
+      x: 250
+      y: 0
+    neighbours:
+      - 161
+
+stepPoint: 1
+
+actions:
+    - go
+    
+param:
+  name: Robe

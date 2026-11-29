@@ -1,0 +1,37 @@
+name: Education
+home: Mama
+size:
+  width: 1120
+  height: 1080
+coord:
+  x: 0
+  y: 0
+  depth: 0
+objects:
+  EducationList:
+    images:
+      default:
+        imgs: 
+          0: "assets/imgs/eduList.png"
+        endless: True
+    coord:
+      x: 0
+      y: 0
+      depth: 0
+    size:
+      width: 1120
+      height: 1080
+    actions:
+      - None
+    param:
+      name: "EducationList"
+    opaque: 255
+    clickable: False
+    
+game:
+  start_state:
+    time: 1
+  end_state:
+    time: 1
+  reset_state:
+    time: 1

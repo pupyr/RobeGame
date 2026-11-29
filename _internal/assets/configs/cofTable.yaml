@@ -1,0 +1,18 @@
+room: hall
+drawable: True
+clickable: False
+coord:
+  x: 200
+  y: 600
+  depth: -17
+size:
+  width: 250
+  height: 130
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/cofTable.png"
+    endless: True
+    time: 1
+param:
+  name: cofTable

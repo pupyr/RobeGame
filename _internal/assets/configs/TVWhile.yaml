@@ -1,0 +1,158 @@
+name: TVWhile
+home: TV
+size:
+  width: 1120
+  height: 1080
+coord:
+  x: 0
+  y: 0
+  depth: 0
+objects:
+  TV_box:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/TV_box.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 200
+      y: 200
+      depth: 1
+    size:
+      width: 700
+      height: 900
+    param:
+      name: TV_box
+    clickable: False
+  TV:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/TV_weather.png"
+        endless: True
+        time: 1
+        next: default_weather
+      default_weather:
+        imgs:
+          0: "assets/imgs/TV_default.png"
+        endless: True
+        time: 1
+        next: weather
+      weather:
+        imgs:
+          0: "assets/imgs/TV_weather.png"
+        endless: True
+        time: 1
+        next: default_detective
+      default_detective:
+        imgs:
+          0: "assets/imgs/TV_default.png"
+        endless: True
+        time: 1
+        next: detective
+      detective:
+        imgs:
+          0: "assets/imgs/TV_detective.png"
+        endless: True
+        time: 1
+        next: default_mult
+      default_mult:
+        imgs:
+          0: "assets/imgs/TV_default.png"
+        endless: True
+        time: 1
+        next: mult
+      mult:
+        imgs:
+          0: "assets/imgs/TV_mult.png"
+        endless: True
+        time: 1
+        next: default_news
+      default_news:
+        imgs:
+          0: "assets/imgs/TV_default.png"
+        endless: True
+        time: 1
+        next: news
+      news:
+        imgs:
+          0: "assets/imgs/TV_news.png"
+        endless: True
+        time: 1
+        next: default_cooking
+      default_cooking:
+        imgs:
+          0: "assets/imgs/TV_default.png"
+        endless: True
+        time: 1
+        next: cooking
+      cooking:
+        imgs:
+          0: "assets/imgs/TV_cooking.png"
+        endless: True
+        time: 1
+        next: default_weather
+    opaque: 0
+    coord:
+      x: 200
+      y: 300
+      depth: 0
+    size:
+      width: 700
+      height: 700
+    actions:
+      - getObject
+      - increase
+    startValue: 'weather'
+    valueStates:
+      - 'weather'
+      - 'detective'
+      - 'mult'
+      - 'news'
+      - 'cooking'
+    param:
+      name: TV
+    clickable: True
+
+description: 
+  data: "Папе нужно найти интересный канал.\nБольше всего он хочет спорт (sport),\nно если среди всех каналов его не найдется,\nто подойдут и новости (news)" 
+  input: "TV - канал\nTV.increase - переключение вперед (по кругу)"
+  output: "TV = \"sport\" или TV = \"news\",\nесли спорта не было"
+
+answer:
+  TV: 'news'
+
+rules:
+  increase:
+    0:
+      TV:
+        images: next
+      time: 0.3
+    1:
+      TV:
+        images: next
+      time: 1.2
+
+nextMinigames:
+  Mama: 
+    - caseHall
+
+game:
+  start_state:
+    TV_box:
+      opaque: 255
+    TV:
+      opaque: 255
+    time: 1
+  end_state:
+    TV_box:
+      opaque: 0
+    TV:
+      opaque: 0
+    time: 1
+  reset_state:
+    TV:
+      images: weather
+    time: 0

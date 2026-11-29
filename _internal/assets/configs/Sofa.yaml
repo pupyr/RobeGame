@@ -1,0 +1,18 @@
+room: hall
+drawable: True
+clickable: False
+coord:
+  x: 100
+  y: 500
+  depth: -19
+size:
+  width: 400
+  height: 1000
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/Sofa.png"
+    endless: True
+    time: 1
+param:
+  name: sofa

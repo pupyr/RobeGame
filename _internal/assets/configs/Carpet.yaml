@@ -1,0 +1,18 @@
+room: corridor
+drawable: True
+clickable: False
+coord:
+  x: 100
+  y: 100
+  depth: -9
+size:
+  width: 200
+  height: 1000
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/carpet.png"
+    endless: True
+    time: 1
+param:
+  name: carpet

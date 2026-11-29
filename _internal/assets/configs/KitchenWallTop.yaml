@@ -1,0 +1,47 @@
+room: kitchen
+drawable: True
+clickable: False
+coord:
+  x: 600
+  y: -200
+  depth: 100
+size:
+  width: 10
+  height: 100
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wallTop.png"
+    endless: True
+    time: 1
+param:
+  name: "kitchenWallTop"
+copy:
+  1:
+    coord:
+      x: 600
+      y: -100
+  2:
+    coord:
+      x: 600
+      y: 000
+  3:
+    coord:
+      x: 600
+      y: 100
+  4:
+    coord:
+      x: 600
+      y: 200
+  5:
+    coord:
+      x: 600
+      y: 300
+  6:
+    coord:
+      x: 600
+      y: 400
+  7:
+    coord:
+      x: 600
+      y: 500

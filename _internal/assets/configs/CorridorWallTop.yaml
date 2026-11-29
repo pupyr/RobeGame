@@ -1,0 +1,96 @@
+room: corridor
+drawable: True
+clickable: False
+coord:
+  x: -10
+  y: -200
+  depth: 500
+size:
+  width: 10
+  height: 100
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wallTop.png"
+    endless: True
+    time: 1
+param:
+  name: "corridorWallTop"
+copy:
+  1:
+    coord:
+      x: -10
+      y: -100
+  2:
+    coord:
+      x: -10
+      y: 0
+  3:
+    coord:
+      x: -10
+      y: 100
+  4:
+    coord:
+      x: -10
+      y: 200
+  5:
+    coord:
+      x: -10
+      y: 300
+  6:
+    coord:
+      x: -10
+      y: 400
+  7:
+    coord:
+      x: -10
+      y: 500
+
+  8:
+    coord:
+      x: 400
+      y: -200
+  9:
+    coord:
+      x: 400
+      y: -100
+  10:
+    coord:
+      x: 400
+      y: 0
+  11:
+    coord:
+      x: 400
+      y: 100
+  12:
+    coord:
+      x: 400
+      y: 200
+  13:
+    coord:
+      x: 400
+      y: 300
+  14:
+    coord:
+      x: 400
+      y: 400
+  15:
+    coord:
+      x: 400
+      y: 500
+  16:
+    coord:
+      x: 400
+      y: 600
+  17:
+    coord:
+      x: 400
+      y: 700
+  18:
+    coord:
+      x: 400
+      y: 800
+  19:
+    coord:
+      x: 400
+      y: 900

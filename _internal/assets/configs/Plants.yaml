@@ -1,0 +1,18 @@
+room: garden
+drawable: True
+clickable: False
+coord:
+  x: 200
+  y: -50
+  depth: 3
+size:
+  width: 400
+  height: 150
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/plants.png"
+    endless: True
+    time: 1
+param:
+  name: plants

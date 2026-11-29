@@ -1,0 +1,24 @@
+room: bathroom
+drawable: True
+clickable: False
+coord:
+  x: 400
+  y: -205
+  depth: 110
+size:
+  width: 10
+  height: 10
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wallTopAngle.2.png"
+    endless: True
+    time: 1
+param:
+  name: "bathroomWallAngle"
+copy:
+  1:
+    coord:
+      x: -10
+      y: -205
+    inverse: True

@@ -1,0 +1,37 @@
+room: corridor
+drawable: True
+clickable: False
+coord:
+  x: -10
+  y: -205
+  depth: 510
+size:
+  width: 10
+  height: 10
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wallTopConnect.png"
+    endless: True
+    time: 1
+param:
+  name: "corridorWallCon"
+copy:
+  1:
+    coord:
+      x: 400
+      y: -205
+    inverse: True
+  2:
+    coord:
+      x: -10
+      y: -5
+    inverse: True
+  3:
+    coord:
+      x: 400
+      y: 495
+  4:
+    coord:
+      x: 400
+      y: -105

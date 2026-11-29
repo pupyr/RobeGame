@@ -1,0 +1,18 @@
+room: childrenRoom
+drawable: True
+clickable: False
+coord:
+  x: 0
+  y: 230
+  depth: 3
+size:
+  width: 150
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/childrenTable.png"
+    endless: True
+    time: 1
+param:
+  name: ChildrenTable

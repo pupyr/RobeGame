@@ -1,0 +1,18 @@
+room: hall
+drawable: True
+clickable: False
+coord:
+  x: 150
+  y: 225
+  depth: 4
+size:
+  width: 1800
+  height: 180
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/pazzle.png"
+    endless: True
+    time: 1
+param:
+  name: pazzle

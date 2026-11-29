@@ -1,0 +1,18 @@
+room: parentsRoom
+drawable: True
+clickable: False
+coord:
+  x: 0
+  y: -200
+  depth: 1
+size:
+  width: 600
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wall.parentsRoom.front.png"
+    endless: True
+    time: 1
+param:
+  name: "parentsRoomWallFront"

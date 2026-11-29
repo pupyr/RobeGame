@@ -1,0 +1,40 @@
+room: childrenRoom
+drawable: True
+clickable: False
+coord:
+  x: -70
+  y: -200
+  depth: 1
+size:
+  width: 70
+  height: 300
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wall.parentsRoom.side.png"
+    endless: True
+    time: 1
+    inverse: True
+param:
+  name: "chidlrenRoomWallSide"
+copy:
+  1:
+    coord:
+      x: -70
+      y: -100
+  2:
+    coord:
+      x: -70
+      y: 0
+  3:
+    coord:
+      x: -70
+      y: 100
+  4:
+    coord:
+      x: -70
+      y: 200
+  5:
+    coord:
+      x: -70
+      y: 300

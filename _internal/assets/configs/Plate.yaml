@@ -1,0 +1,22 @@
+room: hall
+drawable: True
+clickable: True
+coord:
+  x: 350
+  y: 225
+  depth: 4
+size:
+  width: 1800
+  height: 180
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/plate.png"
+    endless: True
+    time: 1
+param:
+  name: plate
+stepPoint: 11
+taskName: "Дети хотят есть только из своих тарелок.\nПоменяй содержимое местами (plate)."
+minigame:
+  swap

@@ -1,0 +1,278 @@
+name: swap
+home: plate
+size:
+  width: 1120
+  height: 1080
+coord:
+  x: 0
+  y: 0
+  depth: 0
+objects:
+  table:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/tableHuge.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 200
+      depth: 0
+    size:
+      width: 1000
+      height: 700
+    param:
+      name: table
+    clickable: True
+  left_plate:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/empty_plate.png"
+        endless: True
+        time: 1
+      dropping:
+        imgs:
+          0: "assets/imgs/dropping_plate.png"
+        endless: True
+        time: 1
+    coord:
+      x: 180
+      y: 350
+      depth: 1
+    opaque: 0
+    size:
+      width: 200
+      height: 200
+    actions: 
+      - getObject
+    param:
+      name: left_plate
+    clickable: True
+    startValue: borch
+  borch:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/borch.png"
+        endless: True
+        time: 1
+      dropping:
+        imgs:
+          0: "assets/imgs/dropping_borch.png"
+        endless: True
+        time: 1
+    coord:
+      x: 180
+      y: 350
+      depth: 2
+    opaque: 0
+    size:
+      width: 200
+      height: 200
+    param:
+      name: borch
+    clickable: True
+  right_plate:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/empty_plate.png"
+        endless: True
+        time: 1
+      dropping:
+        imgs:
+          0: "assets/imgs/dropping_plate.png"
+        endless: True
+        time: 1
+    coord:
+      x: 520
+      y: 350
+      depth: 1
+    opaque: 0
+    size:
+      width: 200
+      height: 200
+    actions: 
+      - getObject
+    param:
+      name: right_plate
+    clickable: True
+    startValue: soup
+  soup:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/soup.png"
+        endless: True
+        time: 1
+      dropping:
+        imgs:
+          0: "assets/imgs/dropping_soup.png"
+        endless: True
+        time: 1
+    coord:
+      x: 520
+      y: 350
+      depth: 2
+    opaque: 0
+    size:
+      width: 200
+      height: 200
+    param:
+      name: soup
+    clickable: True
+  middle_plate:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/empty_plate.png"
+        endless: True
+        time: 1
+      dropping:
+        imgs:
+          0: "assets/imgs/dropping_plate.png"
+        endless: True
+        time: 1
+    coord:
+      x: 350
+      y: 430
+      depth: 1
+    opaque: 0
+    size:
+      width: 200
+      height: 200
+    actions: 
+      - getObject
+    param:
+      name: middle_plate
+    clickable: True
+
+description: 
+  data: "Дети не хотят есть не из своих тарелок. Поменяй содержимое тарелок (plate) местами." 
+  input: "Тарелка Вари с супом, тарелка Пети с борщом и дополнительная тарелка"
+  output: "Тарелка Пети с супом, тарелка Вари с борщом"
+
+answer:
+  left_plate.name: 'soup'
+  right_plate.name: 'borch'
+
+rules:
+  remove: 
+    0:
+      own:
+        opaque: 0
+      time: 0.5
+  set:
+    0:
+      own:
+        coord:
+          x: 400
+          y: 100
+          depth: 5
+      old_hand:
+        coord:
+          x: 400
+          y: 100
+          depth: 4
+      new_hand:
+        coord:
+          x: 400
+          y: 200
+          depth: 3
+      time: 1
+    1:
+      own:
+        images: dropping
+        coord:
+          x: 400
+          y: 130
+      old_hand:
+        images: dropping
+      time: 0
+    2:
+      time: 1
+    3:
+      own:
+        coord:
+          x: 400
+          y: 200
+      time: 0
+    4:
+      old_hand:
+        images: default
+      own:
+        images: default
+      time: 0.1
+    5:
+      old_hand:
+        reset
+      new_hand:
+        reset
+      own:
+        new_hand
+      time: 0.5
+
+nextMinigames:
+  Papa: 
+    - bath
+
+game:
+  start_state:
+    left_plate:
+      opaque: 255
+    borch:
+      opaque: 255
+    right_plate:
+      opaque: 255
+    soup:
+      opaque: 255
+    middle_plate:
+      opaque: 255
+    table:
+      opaque: 255
+    time: 1
+  end_state:
+    left_plate:
+      opaque: 0
+    right_plate:
+      opaque: 0
+    soup:
+      opaque: 0
+    borch:
+      opaque: 0
+    middle_plate:
+      opaque: 0
+    table:
+      opaque: 0
+    time: 1
+  reset_state:
+    soup:
+      coord:
+        x: 520
+        y: 350
+    borch:
+      coord:
+        x: 180
+        y: 350
+    left_plate:
+      images: default
+      coord:
+        x: 180
+        y: 350
+        depth: 1
+    middle_plate:
+      images: default
+      coord:
+        x: 350
+        y: 430
+        depth: 1
+    right_plate:
+      images: default
+      coord:
+        x: 520
+        y: 350
+        depth: 1
+    time: 0

@@ -1,0 +1,22 @@
+room: garden
+drawable: True
+clickable: True
+coord:
+  x: 150
+  y: -100
+  depth: 5
+size:
+  width: 100
+  height: 300
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/Petya.png"
+    endless: True
+    time: 1
+    inverse: True
+param:
+  name: Petya
+minigame:
+  Petya_answer
+stepPoint: 162

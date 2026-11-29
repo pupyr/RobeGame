@@ -1,0 +1,19 @@
+room: corridor
+drawable: True
+clickable: False
+coord:
+  x: 0
+  y: -200
+  depth: 150
+size:
+  width: 400
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wall.corridor.top.png"
+    endless: True
+    time: 1
+param:
+  name: "corridorWallFrontTop"
+  wall: True

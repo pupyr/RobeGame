@@ -1,0 +1,339 @@
+name: mgMax
+home: caseHall
+size:
+  width: 1120
+  height: 1080
+coord:
+  x: 0
+  y: 0
+  depth: 0
+objects:
+  left_hand:
+    images: 
+      default: 
+        imgs: 
+          0: "assets/imgs/hand.png"
+        endless: True
+        time: 1
+    coord:
+      x: 200
+      y: 1004
+      depth: 2
+    size:
+      width: 300
+      height: 250
+    actions:
+      - getObject
+    param:
+      name: "left_hand"
+    clickable: True
+    hand_offset:
+      coord:
+        x: 105
+        y: -30
+  right_hand:
+    images: 
+      default:
+        imgs: 
+          0: "assets/imgs/hand.png"
+        endless: True
+        time: 1
+        inverse: True
+    coord:
+      x: 560
+      y: 1004
+      depth: 2
+    size:
+      width: 300
+      height: 250
+    actions:
+      - getObject
+    param:
+      name: "right_hand"
+    clickable: True
+    hand_offset:
+      coord:
+        x: 10
+        y: -30
+  left_door:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/door.0.png"
+        endless: True
+        time: 1
+      opening:
+        imgs:
+          0: "assets/imgs/door.1.png"
+          1: "assets/imgs/door.2.png"
+          2: "assets/imgs/door.3.png"
+        endless: False
+        time: 0.5
+        next: open
+      open:
+        imgs:
+          0: "assets/imgs/door.4.png"
+        endless: True
+        time: 1
+    coord:
+      x: 230
+      y: 90
+      depth: 1
+    size:
+      width: 300
+      height: 850
+    actions:
+      - None
+    param:
+      name: "left_door"
+    opaque: 0
+  right_door:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/door.0.png"
+        endless: True
+        time: 1
+        inverse: True
+      opening:
+        imgs:
+          0: "assets/imgs/door.1.png"
+          1: "assets/imgs/door.2.png"
+          2: "assets/imgs/door.3.png"
+        endless: False
+        time: 0.5
+        next: open
+        inverse: True
+      open:
+        imgs:
+          0: "assets/imgs/door.4.png"
+        endless: True
+        time: 1
+        inverse: True
+    coord:
+      x: 530
+      y: 90
+      depth: 1
+    size:
+      width: 300
+      height: 850
+    actions:
+      - None
+    param:
+      name: "right_door"
+    opaque: 0
+  case:
+    images:
+      default:
+        imgs: 
+          0: "assets/imgs/case.png"
+        endless: True
+    coord:
+      x: 230
+      y: 90
+      depth: -1
+    size:
+      width: 600
+      height: 850
+    param:
+      name: "case"
+    opaque: 0
+    clickable: True
+    list:
+      - chess
+      - dress
+      - doll
+    actions:
+      - pop
+      - size
+  chess:
+    images:
+      default: 
+        imgs:
+          0: "assets/imgs/chess.png"
+        endless: True
+        time: 1
+    coord:
+      x: 530
+      y: 340
+      depth: 0
+    size:
+      width: 200
+      height: 200
+    param:
+      name: "chess"
+      weight: "2"
+    opaque: 0
+    clickable: True
+  doll:
+    images:
+      default: 
+        imgs:
+          0: "assets/imgs/doll.png"
+        endless: True
+        time: 1
+    coord:
+      x: 330
+      y: 600
+      depth: 0
+    size:
+      width: 200
+      height: 200
+    param:
+      name: "doll"
+      weight: "1"
+    opaque: 0
+    clickable: True
+  dress:
+    images:
+      default: 
+        imgs:
+          0: "assets/imgs/dress.png"
+        endless: True
+        time: 1
+    coord:
+      x: 230
+      y: 220
+      depth: 0
+    size:
+      width: 200
+      height: 200
+    param:
+      name: "dress"
+      weight: "3"
+    opaque: 0
+    clickable: True
+description: 
+  data: "В шкафу лежат вещи с разным весом, \nнайди самую тяжелую из них.\n case.size - сколько вещей осталось\n case.pop - достать вещь" 
+  input: "Шкаф (case) вещей"
+  output: "Название самого\nтяжелого элемента"
+
+answer:
+  case.size: 0
+  left_hand.name: "dress"
+
+rules:
+  remove: 
+    0:
+      own:
+        opaque: 0
+      time: 0.5
+  set:  
+    0:
+      own:
+        coord:
+          x: 370
+          y: 400
+      time: 0.5
+    1:
+      own:
+        new_hand
+      time: 0.5
+
+nextMinigames:
+  Papa: 
+    - fireplace
+
+game:
+  start_state:
+    next_states:
+      - second_state
+      - third_state
+    left_hand:
+      coord:
+        y: 754
+    right_hand:
+      coord:
+        y: 754
+    left_door:
+      opaque: 255
+    right_door:
+      opaque: 255
+    time: 1
+  second_state:
+    case:
+      opaque: 255
+    chess:
+      opaque: 255
+    doll:
+      opaque: 255
+    dress:
+      opaque: 255
+  third_state:
+    left_door:
+      images: opening
+    right_door:
+      images: opening
+    time: 1
+  end_state:
+    dress:
+      opaque: 0
+    left_hand:
+      coord:
+        y: 1004
+      opaque: 0
+    right_hand:
+      coord:
+        y: 1004
+      opaque: 0
+    left_door:
+      opaque: 0
+    right_door:
+      opaque: 0
+    case: 
+      opaque: 0
+    chess: 
+      opaque: 0
+    doll:
+      opaque: 0
+    time: 1
+  reset_state:
+    doll:
+      coord:
+        x: 330
+        y: 600
+        depth: 0
+      opaque: 255
+    dress:
+      coord:
+        x: 230
+        y: 220
+        depth: 0
+      opaque: 255
+    chess:
+      coord:
+        x: 530
+        y: 340
+        depth: 0
+      opaque: 255
+    left_hand:
+      opaque: 255
+    right_hand:
+      opaque: 255
+  exit_state:
+    left_door:
+      images: default
+    right_door:
+      images: default
+    doll:
+      coord:
+        x: 330
+        y: 600
+        depth: 0
+      opaque: 0
+    dress:
+      coord:
+        x: 230
+        y: 220
+        depth: 0
+      opaque: 0
+    chess:
+      coord:
+        x: 530
+        y: 340
+        depth: 0
+      opaque: 0
+    left_hand:
+      opaque: 255
+    right_hand:
+      opaque: 255

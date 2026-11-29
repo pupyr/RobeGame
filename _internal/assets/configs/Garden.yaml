@@ -1,0 +1,10 @@
+name: garden
+size:
+  width: 600
+  height: 500
+coord:
+  x: -1000
+  y: -1500
+  depth: -11
+doors:
+  corridor: doorGarden

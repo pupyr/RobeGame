@@ -1,0 +1,18 @@
+room: hall
+drawable: True
+clickable: False
+coord:
+  x: 0
+  y: 995
+  depth: 520
+size:
+  width: 10
+  height: 10
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wallTopAngle.4.png"
+    endless: True
+    time: 1
+param:
+  name: "hallWallConnect"

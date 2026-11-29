@@ -1,0 +1,81 @@
+room: corridor
+drawable: True
+clickable: False
+coord:
+  x: -70
+  y: -200
+  depth: 2
+size:
+  width: 70
+  height: 300
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wall.corridor.side.png"
+    endless: True
+    time: 1
+param:
+  name: "corridorWallSide"
+
+copy:
+  1:
+    coord:
+      x: -70
+      y: -100
+  2:
+    coord:
+      x: -70
+      y: 0
+  3:
+    coord:
+      x: -70
+      y: 100
+  4:
+    coord:
+      x: -70
+      y: 200
+  5:
+    coord:
+      x: 400
+      y: -200
+    inverse: True
+  6:
+    coord:
+      x: 400
+      y: -100
+    inverse: True
+  7:
+    coord:
+      x: 400
+      y: 0
+    inverse: True
+  8:
+    coord:
+      x: 400
+      y: 100
+    inverse: True
+  9:
+    coord:
+      x: 400
+      y: 200
+    inverse: True
+  10:
+    coord:
+      x: 400
+      y: 300
+    inverse: True
+  11:
+    coord:
+      x: 400
+      y: 400
+    inverse: True
+  12:
+    coord:
+      x: 400
+      y: 500
+    inverse: True
+  13:
+    coord:
+      x: 400
+      y: 600
+    inverse: True

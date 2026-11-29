@@ -1,0 +1,10 @@
+name: parentsRoom
+size:
+  width: 600
+  height: 600
+coord:
+  x: 0
+  y: -1100
+  depth: -4
+doors:
+  corridor: doorParents

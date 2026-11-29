@@ -1,0 +1,64 @@
+room: hall
+drawable: True
+clickable: False
+coord:
+  x: -70
+  y: -200
+  depth: 2
+size:
+  width: 70
+  height: 300
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wall.corridor.side.png"
+    endless: True
+    time: 1
+param:
+  name: "hallWallSide"
+
+copy:
+  1:
+    coord:
+      x: -70
+      y: -100
+  2:
+    coord:
+      x: -70
+      y: 0
+  3:
+    coord:
+      x: -70
+      y: 100
+  4:
+    coord:
+      x: -70
+      y: 200
+  5:
+    coord:
+      x: -70
+      y: 300
+  6:
+    coord:
+      x: -70
+      y: 400
+  7:
+    coord:
+      x: -70
+      y: 500
+  8:
+    coord:
+      x: -70
+      y: 600  
+  9:
+    coord:
+      x: -70
+      y: 700
+  10:
+    coord:
+      x: -70
+      y: 800
+  11:
+    coord:
+      x: -70
+      y: 900

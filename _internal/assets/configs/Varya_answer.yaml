@@ -1,0 +1,70 @@
+name: Varya_answer
+home: Varya
+size:
+  width: 1120
+  height: 1004
+coord:
+  x: 0
+  y: 0
+  depth: 0
+objects:
+  Person:
+    images:
+      default:
+        imgs: 
+          0: "assets/imgs/VaryaHuge.png"
+        endless: True
+    coord:
+      x: -100
+      y: 1004
+      depth: 0
+    size:
+      width: 600
+      height: 850
+    actions:
+      - None
+    param:
+      name: "Person"
+    opaque: 255
+    clickable: False
+  Quest:
+    mgAnswers:
+      default:  "У меня пока нет для тебя новых заданий."
+    images:
+      default:
+        imgs: 
+          0: "assets/imgs/mgMaxQuest.png"
+        endless: True
+    coord:
+      x: 360
+      y: 400
+      depth: 0
+    size:
+      width: 600
+      height: 400
+    actions:
+      - None
+    param:
+      name: "Quest"
+    opaque: 0
+    clickable: False
+    
+game:
+  start_state:
+    Person:
+      coord:
+        y: 1004
+    next_states:
+    Person:
+      coord:
+        y: 334
+    time: 1
+    Quest:
+      opaque: 255
+  end_state:
+    Person:
+      coord:
+        y: 1004
+    time: 1
+    Quest:
+      opaque: 0

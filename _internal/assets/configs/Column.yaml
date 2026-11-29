@@ -1,0 +1,18 @@
+room: corridor
+drawable: True
+clickable: False
+coord:
+  x: -15
+  y: 600
+  depth: 22
+size:
+  width: 10
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/column.png"
+    endless: True
+    time: 1
+param:
+  name: "column"

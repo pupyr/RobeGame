@@ -1,0 +1,18 @@
+room: childrenRoom
+drawable: True
+clickable: False
+coord:
+  x: 400
+  y: 420
+  depth: 3
+size:
+  width: 250
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/toys.png"
+    endless: True
+    time: 1
+param:
+  name: toys

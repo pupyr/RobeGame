@@ -1,0 +1,18 @@
+room: childrenRoom
+drawable: True
+clickable: False
+coord:
+  x: 340
+  y: -150
+  depth: 96
+size:
+  width: 250
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/childrenCase.png"
+    endless: True
+    time: 1
+param:
+  name: childrenCase

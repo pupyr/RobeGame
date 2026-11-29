@@ -1,0 +1,8 @@
+name: hall
+size:
+  width: 600
+  height: 1000
+coord:
+  x: -1000
+  y: -400
+  depth: 20

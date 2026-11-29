@@ -1,0 +1,18 @@
+room: childrenRoom
+drawable: True
+clickable: False
+coord:
+  x: 400
+  y: -56
+  depth: 97
+size:
+  width: 120
+  height: 40
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/towers.png"
+    endless: True
+    time: 1
+param:
+  name: towers

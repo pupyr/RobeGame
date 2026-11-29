@@ -1,0 +1,18 @@
+room: garden
+drawable: True
+clickable: False
+coord:
+  x: 20
+  y: 180
+  depth: 4
+size:
+  width: 400
+  height: 150
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/gardenTable.png"
+    endless: True
+    time: 1
+param:
+  name: gardenTable

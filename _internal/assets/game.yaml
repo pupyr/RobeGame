@@ -1,0 +1,14 @@
+tasks:
+  Papa:
+  Mama:
+    - plate
+  Varya:
+  Petya:
+avlMG:
+#  - calc
+complMG:
+  # - plate
+  # - bath
+  # - TV
+  # - caseHall
+  # - fireplace

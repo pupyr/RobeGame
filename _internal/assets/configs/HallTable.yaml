@@ -1,0 +1,18 @@
+room: hall
+drawable: True
+clickable: False
+coord:
+  x: 50
+  y: 200
+  depth: 3
+size:
+  width: 500
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/hallTable.png"
+    endless: True
+    time: 1
+param:
+  name: hallTable

@@ -1,0 +1,22 @@
+name: childrenRoom
+size:
+  width: 600
+  height: 600
+coord:
+  x: -1000
+  y: -1000
+  depth: 15
+doors:
+  corridor: doorChildren
+walls:
+  - "hallWallFront"
+  - "caseHall"
+  - "aqua"
+wallTop:
+  hall:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5

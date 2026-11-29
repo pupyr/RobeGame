@@ -1,0 +1,18 @@
+room: childrenRoom
+drawable: True
+clickable: False
+coord:
+  x: 50
+  y: -180
+  depth: 3
+size:
+  width: 200
+  height: 100
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/map.png"
+    endless: True
+    time: 1
+param:
+  name: map

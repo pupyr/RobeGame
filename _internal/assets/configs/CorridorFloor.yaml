@@ -1,0 +1,18 @@
+room: corridor
+drawable: True
+clickable: False
+coord:
+  x: 0
+  y: 0
+  depth: -10
+size:
+  width: 400
+  height: 1800
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/floor.corridor.copy.png"
+    endless: True
+    time: 1
+param:
+  name: "corridorFloor"

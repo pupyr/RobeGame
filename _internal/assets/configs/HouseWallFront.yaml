@@ -1,0 +1,19 @@
+room: hall
+drawable: True
+clickable: False
+coord:
+  x: 5
+  y: 1000
+  depth: 150
+size:
+  width: 1740
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wall.house.front.png"
+    endless: True
+    time: 1
+param:
+  name: "houseWallFront"
+  wall: True

@@ -1,0 +1,73 @@
+name: Papa_answer
+home: Papa
+size:
+  width: 1120
+  height: 1004
+coord:
+  x: 0
+  y: 0
+  depth: 0
+objects:
+  Person:
+    images:
+      default:
+        imgs: 
+          0: "assets/imgs/PapaHuge.png"
+        endless: True
+    coord:
+      x: -150
+      y: 1004
+      depth: 0
+    size:
+      width: 600
+      height: 850
+    actions:
+      - None
+    param:
+      name: "Person"
+    opaque: 255
+    clickable: False
+  Quest:
+    mgAnswers:
+      default:  "У меня пока нет для тебя новых заданий."
+      bath: "Я совсем устал и мне нужна горячая ванна.\nНабери для меня воды,\nно смотри - не перелей!" 
+      TV: "Что-то газета совсем мне наскучила.\nНайди что-нибудь интригующее по телевизору.\nБольше всего я хочу футбол,\nно и новости сойдут."
+      fireplace: "Ох, совсем продрогли мои косточки.\nДобавь как тепла с помощью камина."
+    images:
+      default:
+        imgs: 
+          0: "assets/imgs/mgMaxQuest.png"
+        endless: True
+    coord:
+      x: 360
+      y: 400
+      depth: 0
+    size:
+      width: 600
+      height: 400
+    actions:
+      - None
+    param:
+      name: "Quest"
+    opaque: 0
+    clickable: False
+    
+game:
+  start_state:
+    Person:
+      coord:
+        y: 1004
+    next_states:
+    Person:
+      coord:
+        y: 334
+    time: 1
+    Quest:
+      opaque: 255
+  end_state:
+    Person:
+      coord:
+        y: 1004
+    time: 1
+    Quest:
+      opaque: 0

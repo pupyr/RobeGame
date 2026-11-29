@@ -1,0 +1,18 @@
+room: library
+drawable: True
+clickable: False
+coord:
+  x: 0
+  y: 0
+  depth: 0
+size:
+  width: 600
+  height: 500
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/floor.library.png"
+    endless: True
+    time: 1
+param:
+  name: "libraryFloor"

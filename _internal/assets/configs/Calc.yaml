@@ -1,0 +1,22 @@
+room: childrenRoom
+drawable: True
+clickable: False
+coord:
+  x: 380
+  y: -10
+  depth: 97
+size:
+  width: 70
+  height: 50
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/calc.png"
+    endless: True
+    time: 1
+param:
+  name: calc
+stepPoint: 141
+taskName: "Калькулятор возможно сломался.Проверь его (calc)."
+minigame:
+  calcCheck

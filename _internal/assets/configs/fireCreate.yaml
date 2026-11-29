@@ -1,0 +1,944 @@
+name: fireCreate
+home: fireplace
+size:
+  width: 1120
+  height: 1004
+coord:
+  x: 0
+  y: 0
+  depth: 0
+objects:
+  fire:
+    clickable: True
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/fire_0.png"
+        endless: True
+        time: 1
+      0:
+        imgs:
+          0: "assets/imgs/fire_0.png"
+        endless: True
+        time: 1
+      1:
+        imgs:
+          0: "assets/imgs/fire_1.png"
+        endless: True
+        time: 1
+      2:
+        imgs:
+          0: "assets/imgs/fire_2.png"
+        endless: True
+        time: 1
+      3:
+        imgs:
+          0: "assets/imgs/fire_3.png"
+        endless: True
+        time: 1
+      4:
+        imgs:
+          0: "assets/imgs/fire_4.png"
+        endless: True
+        time: 1
+      5:
+        imgs:
+          0: "assets/imgs/fire_5.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 300
+      y: 300
+      depth: 0
+    size:
+      width: 400
+      height: 500
+    startValue: fire
+    param:
+      name: "fire"
+      temp: "30"
+    actions:
+      - addFuel
+    list: []
+  log1:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/log.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 600
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "log1"
+      temp: "500"
+  log2:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/log.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 600
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "log2"
+      temp: "500"
+  log3:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/log.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 600
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "log3"
+      temp: "500"
+  log4:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/log.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 600
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "log4"
+      temp: "500"
+  log5:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/log.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 600
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "log5"
+      temp: "500"
+  log6:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/log.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 600
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "log6"
+      temp: "500"
+  log7:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/log.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 600
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "log7"
+      temp: "500"
+  log8:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/log.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 600
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "log8"
+      temp: "500"
+  log9:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/log.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 600
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "log9"
+      temp: "500"
+  log10:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/log.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 600
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "log10"
+      temp: "500"
+  logs:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/logs.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 0
+      y: 500
+      depth: 2
+    size:
+      width: 300
+      height: 300
+    actions:
+      - pop
+    list:
+      - log1
+      - log2
+      - log3
+      - log4
+      - log5
+      - log6
+      - log7
+      - log8
+      - log9
+      - log10
+    param:
+      name: "logs"
+  paper1:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/paper.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 750
+      y: 400
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "paper1"
+      temp: "100"
+  paper2:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/paper.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 750
+      y: 400
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "paper2"
+      temp: "100"
+  paper3:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/paper.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 750
+      y: 400
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "paper3"
+      temp: "100"
+  paper4:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/paper.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 750
+      y: 400
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "paper4"
+      temp: "100"
+  paper5:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/paper.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 750
+      y: 400
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "paper5"
+      temp: "100"
+  paper6:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/paper.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 750
+      y: 400
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "paper6"
+      temp: "100"
+  paper7:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/paper.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 750
+      y: 400
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "paper7"
+      temp: "100"
+  paper8:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/paper.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 750
+      y: 400
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "paper8"
+      temp: "100"
+  paper9:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/paper.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 750
+      y: 400
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "paper9"
+      temp: "100"
+  paper10:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/paper.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 750
+      y: 400
+      depth: 1
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "paper10"
+      temp: "100"
+  papers:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/papers.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 700
+      y: 400
+      depth: 2
+    size:
+      width: 300
+      height: 300
+    actions:
+      - pop
+    list:
+      - paper1
+      - paper2
+      - paper3
+      - paper4
+      - paper5
+      - paper6
+      - paper7
+      - paper8
+      - paper9
+      - paper10
+    param:
+      name: "papers"
+  branch1:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/branch.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 100
+      y: 800
+      depth: 3
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "branch1"
+      temp: "200"
+  branch2:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/branch.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 100
+      y: 700
+      depth: 3
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "branch2"
+      temp: "200"
+  branch3:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/branch.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 100
+      y: 700
+      depth: 3
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "branch3"
+      temp: "200"
+  branch4:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/branch.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 100
+      y: 700
+      depth: 3
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "branch4"
+      temp: "200"
+  branch5:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/branch.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 100
+      y: 700
+      depth: 3
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "branch5"
+      temp: "200"
+  branch6:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/branch.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 100
+      y: 700
+      depth: 3
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "branch6"
+      temp: "200"
+  branch7:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/branch.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 100
+      y: 700
+      depth: 3
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "branch7"
+      temp: "200"
+  branch8:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/branch.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 100
+      y: 700
+      depth: 3
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "branch8"
+      temp: "200"
+  branch9:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/branch.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 100
+      y: 700
+      depth: 3
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "branch9"
+      temp: "200"
+  branch10:
+    memVisiable: False
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/branch.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 100
+      y: 700
+      depth: 3
+    size:
+      width: 400
+      height: 200
+    param:
+      name: "branch10"
+      temp: "200"
+  branches:
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/branches.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 100
+      y: 650
+      depth: 4
+    size:
+      width: 300
+      height: 300
+    actions:
+      - pop
+    list:
+      - branch1
+      - branch2
+      - branch3
+      - branch4
+      - branch5
+      - branch6
+      - branch7
+      - branch8
+      - branch9
+      - branch10
+    param:
+      name: "branches"
+
+description: 
+  data: "В доме стало совсем холодно.\nНужно сделать 1830 градусов в камине!\nlogs - набор дров(10 шт, 1 полено - 500 градусов)\nbranches - набор веток(10 шт, 1 ветка - 200 градусов)\npapers - набор бумаги(10 шт, 1 бумажка - 100 градусов)" 
+  input: "logs.pop - достать полено\nbranches.pop - достать ветку\npapers.pop - достать бумажку\nfire.add.x - добавить в огонь x\nfire.temp - температура"
+  output: "Температура камина должна\nдостичь 1830 градусов"
+
+answer:
+  fire.temp: "1830"
+
+rules:
+  addFuel:
+    0:
+      param:
+        opaque: 255
+      time: 0
+    1:
+      param:
+        coord:
+          y: 100
+      time: 0.5
+    2:
+      param:
+        coord:
+          x: 400
+      time: 0.5
+    3:
+      param:
+        coord:
+          y: 500
+      time: 0.5
+    4:
+      param:
+        opaque: 0
+      time: 0
+    5:
+      fire:
+        images:
+          map.div367_max5.temp
+      time: 0
+
+
+# nextMinigames:
+#   Papa: 
+#     - TV
+
+game:
+  start_state:
+    fire:
+      opaque: 255
+    logs:
+      opaque: 255
+    papers:
+      opaque: 255
+    branches:
+      opaque: 255
+    time: 1
+  end_state:
+    fire:
+      opaque: 0
+    logs:
+      opaque: 0
+    papers:
+      opaque: 0
+    branches:
+      opaque: 0
+    time: 1
+  reset_state:
+    fire:
+      images:
+        default
+    log1:
+      opaque: 0
+      coord:
+        x: 0
+        y: 600
+    log2:
+      opaque: 0
+      coord:
+        x: 0
+        y: 600
+    log3:
+      opaque: 0
+      coord:
+        x: 0
+        y: 600
+    log4:
+      opaque: 0
+      coord:
+        x: 0
+        y: 600
+    log5:
+      opaque: 0
+      coord:
+        x: 0
+        y: 600
+    log6:
+      opaque: 0
+      coord:
+        x: 0
+        y: 600
+    log7:
+      opaque: 0
+      coord:
+        x: 0
+        y: 600
+    log8:
+      opaque: 0
+      coord:
+        x: 0
+        y: 600
+    log9:
+      opaque: 0
+      coord:
+        x: 0
+        y: 600
+    log10:
+      opaque: 0
+      coord:
+        x: 0
+        y: 600
+    paper1:
+      opaque: 0
+      coord:
+        x: 750
+        y: 400
+    paper2:
+      opaque: 0
+      coord:
+        x: 750
+        y: 400
+    paper3:
+      opaque: 0
+      coord:
+        x: 750
+        y: 400
+    paper4:
+      opaque: 0
+      coord:
+        x: 750
+        y: 400
+    paper5:
+      opaque: 0
+      coord:
+        x: 750
+        y: 400
+    paper6:
+      opaque: 0
+      coord:
+        x: 750
+        y: 400
+    paper7:
+      opaque: 0
+      coord:
+        x: 750
+        y: 400
+    paper8:
+      opaque: 0
+      coord:
+        x: 750
+        y: 400
+    paper9:
+      opaque: 0
+      coord:
+        x: 750
+        y: 400
+    paper10:
+      opaque: 0
+      coord:
+        x: 750
+        y: 400
+    branch1:
+      opaque: 0
+      coord:
+        x: 100
+        y: 700
+    branch2:
+      opaque: 0
+      coord:
+        x: 100
+        y: 700
+    branch3:
+      opaque: 0
+      coord:
+        x: 100
+        y: 700
+    branch4:
+      opaque: 0
+      coord:
+        x: 100
+        y: 700
+    branch5:
+      opaque: 0
+      coord:
+        x: 100
+        y: 700
+    branch6:
+      opaque: 0
+      coord:
+        x: 100
+        y: 700
+    branch7:
+      opaque: 0
+      coord:
+        x: 100
+        y: 700
+    branch8:
+      opaque: 0
+      coord:
+        x: 100
+        y: 800
+    branch9:
+      opaque: 0
+      coord:
+        x: 100
+        y: 700
+    branch10:
+      opaque: 0
+      coord:
+        x: 100
+        y: 700
+    time: 0

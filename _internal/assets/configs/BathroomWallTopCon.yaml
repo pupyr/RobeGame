@@ -1,0 +1,18 @@
+room: bathroom
+drawable: True
+clickable: False
+coord:
+  x: 400
+  y: -105
+  depth: 110
+size:
+  width: 10
+  height: 10
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wallTopConnect.png"
+    endless: True
+    time: 1
+param:
+  name: "bathroomWallCon"

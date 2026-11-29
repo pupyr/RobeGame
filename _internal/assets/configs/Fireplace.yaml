@@ -1,0 +1,22 @@
+room: library
+drawable: True
+clickable: True
+coord:
+  x: 310
+  y: -120
+  depth: 3
+size:
+  width: 250
+  height: 150
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/fireplace.png"
+    endless: True
+    time: 1
+param:
+  name: fireplace
+stepPoint: 101
+taskName: "Папе холодно, нужно разогреть камин.\nРазогрей камин (Fireplace)."
+minigame:
+  fireCreate

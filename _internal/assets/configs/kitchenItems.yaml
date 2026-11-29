@@ -1,0 +1,18 @@
+room: kitchen
+drawable: True
+clickable: True
+coord:
+  x: 0
+  y: -100
+  depth: 3
+size:
+  width: 600
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/kitchen.png"
+    endless: True
+    time: 1
+param:
+  name: kitchenItems

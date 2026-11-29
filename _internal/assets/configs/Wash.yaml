@@ -1,0 +1,18 @@
+room: bathroom
+drawable: True
+clickable: False
+coord:
+  x: 270
+  y: 130
+  depth: 3
+size:
+  width: 200
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wash.png"
+    endless: True
+    time: 1
+param:
+  name: wash

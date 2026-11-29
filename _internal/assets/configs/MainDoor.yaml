@@ -1,0 +1,19 @@
+room: hall
+drawable: True
+clickable: False
+coord:
+  x: 700
+  y: 1000
+  depth: 20
+size:
+  width: 200
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/mainDoor.png"
+    endless: True
+    time: 1
+param:
+  name: "mainDoor"
+  wall: True

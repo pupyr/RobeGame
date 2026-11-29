@@ -1,0 +1,23 @@
+room: corridor
+drawable: True
+clickable: False
+coord:
+  x: 0
+  y: -200
+  depth: 87
+size:
+  width: 200
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/door.png"
+    endless: True
+    time: 1
+  open:
+    imgs:
+      0: "assets/imgs/door.open.png"
+    endless: True
+    time: 1
+param:
+  name: "doorCorridor"

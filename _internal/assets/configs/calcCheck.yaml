@@ -1,0 +1,130 @@
+name: calcCheck
+home: calc
+size:
+  width: 1120
+  height: 1004
+coord:
+  x: 0
+  y: 0
+  depth: 0
+objects:
+  calc:
+    clickable: True
+    images:
+      default:
+        imgs:
+          0: "assets/imgs/calcHuge.png"
+        endless: True
+        time: 1
+    opaque: 0
+    coord:
+      x: 250
+      y: 100
+      depth: 0
+    size:
+      width: 500
+      height: 700
+    param:
+      name: "calc"
+    list:
+      - num12
+      - op1
+      - num11
+      # - "3"
+      # - "+"
+      # - "4"
+      # - "2"
+      # - "*"
+      # - "2"
+      # - "5"
+      # - "/"
+      # - "0"
+    results:
+      - "7"
+      - "4"
+      - "E"
+    actions:
+     - pop
+     - result
+  num11:
+    size:
+      width: 0
+      height: 0
+    coord:
+      x: 0
+      y: 0
+      depth: 0
+    opaque: 0
+    param:
+      name: "num11"
+    images: 
+      default: 
+        imgs:
+          0: "assets/imgs/empty.png"
+        endless: True
+        time: 1
+    startValue: "3"
+  op1:
+    images:
+      default: 
+        imgs:
+          0: "assets/imgs/empty.png"
+        endless: True
+        time: 1
+    startValue: "+"
+    size:
+      width: 0
+      height: 0
+    coord:
+      x: 0
+      y: 0
+      depth: 0
+    opaque: 0
+    param:
+      name: "op1"
+  num12:
+    images:
+      default: 
+        imgs:
+          0: "assets/imgs/empty.png"
+        endless: True
+        time: 1
+    startValue: "4"
+    size:
+      width: 0
+      height: 0
+    coord:
+      x: 0
+      y: 0
+      depth: 0
+    opaque: 0
+    param:
+      name: "num12"
+
+description: 
+  data: "Выполни три операции с калькулятором и проверь\nрезультаты. Калькулятор работает с\n + (плюс), - (минус), *(умножить)\n/ (делить целочисленно)" 
+  input: "calc.pop - получить ввод от\nкалькулятора. Сначала\nоперация выдаст первое\nчисло, потом операцию,\nа потом и второе число.\nДалее по кругу"
+  output: "calc.result.x - выдать ответ x на задачу.\nЕсли операция невозможна - x взять за \"Е\" (Error)"
+
+answer: 
+  calc.name: "calc"
+
+rules:
+  
+
+
+# nextMinigames:
+#   Papa: 
+#     - TV
+
+game:
+  start_state:
+    calc:
+      opaque: 255
+    time: 1
+  end_state:
+    calc:
+      opaque: 0
+    time: 1
+  reset_state:
+    time: 0

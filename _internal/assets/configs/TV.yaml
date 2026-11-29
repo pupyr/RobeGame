@@ -1,0 +1,22 @@
+room: hall
+drawable: True
+clickable: False
+coord:
+  x: 200
+  y: 850
+  depth: 108
+size:
+  width: 200
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/TV.png"
+    endless: True
+    time: 1
+param:
+  name: TV
+stepPoint: 7
+taskName: "Папе хочется посмотреть спорт или новости.\nНайди нужный канал (TV)."
+minigame:
+  TVWhile

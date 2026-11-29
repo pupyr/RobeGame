@@ -1,0 +1,22 @@
+room: hall
+drawable: True
+clickable: True
+coord:
+  x: 30
+  y: -200
+  depth: 3
+size:
+  width: 200
+  height: 300
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/caseOut.png"
+    endless: True
+    time: 1
+stepPoint: 12
+taskName: "Маме нужно что-то тяжелое для проверки весов. Найди это в шкафу гостинной (caseHall)."
+minigame:
+  mgMax
+param:
+  name: caseHall

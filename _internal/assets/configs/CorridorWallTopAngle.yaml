@@ -1,0 +1,24 @@
+room: corridor
+drawable: True
+clickable: False
+coord:
+  x: 400
+  y: 995
+  depth: 510
+size:
+  width: 10
+  height: 10
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wallTopAngle.4.png"
+    endless: True
+    time: 1
+param:
+  name: "corridorWallAngle"
+copy:
+  1:
+    coord:
+      x: -10
+      y: 595
+    inverse: True

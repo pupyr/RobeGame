@@ -1,0 +1,18 @@
+room: kitchen
+drawable: True
+clickable: False
+coord:
+  x: 230
+  y: 170
+  depth: 5
+size:
+  width: 100
+  height: 50
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/apple.png"
+    endless: True
+    time: 1
+param:
+  name: apple

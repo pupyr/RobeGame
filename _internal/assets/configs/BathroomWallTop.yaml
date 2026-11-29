@@ -1,0 +1,40 @@
+room: bathroom
+drawable: True
+clickable: False
+coord:
+  x: -10
+  y: -200
+  depth: 100
+size:
+  width: 10
+  height: 100
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wallTop.png"
+    endless: True
+    time: 1
+param:
+  name: "bathroomWallTop"
+copy:
+  1:
+    coord:
+      x: -10
+      y: -100
+  2:
+    coord:
+      x: -10
+      y: 0
+
+  3:
+    coord:
+      x: 400
+      y: -200
+  4:
+    coord:
+      x: 400
+      y: -100
+  5:
+    coord:
+      x: 400
+      y: 0

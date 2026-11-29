@@ -1,0 +1,80 @@
+room: corridor
+drawable: True
+clickable: False
+coord:
+  x: -10
+  y: 800
+  depth: 0
+size:
+  width: 10
+  height: 100
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/porog.corridor.png"
+    endless: True
+    time: 1
+param:
+  name: "corridorPorog"
+copy:
+  1:
+    coord:
+      x: -10
+      y: 900
+  2:
+    coord:
+      x: -10
+      y: 1000
+  3:
+    coord:
+      x: -10
+      y: 1100
+  4:
+    coord:
+      x: -10
+      y: 1200
+  5:
+    coord:
+      x: -10
+      y: 1300
+  6:
+    coord:
+      x: -10
+      y: 1400
+  7:
+    coord:
+      x: -10
+      y: 1500
+  8:
+    coord:
+      x: -10
+      y: 1600
+  9:
+    coord:
+      x: -10
+      y: 1700
+
+  10:
+    coord:
+      x: 400
+      y: 1200
+  11:
+    coord:
+      x: 400
+      y: 1300
+  12:
+    coord:
+      x: 400
+      y: 1400
+  13:
+    coord:
+      x: 400
+      y: 1500
+  14:
+    coord:
+      x: 400
+      y: 1600
+  15:
+    coord:
+      x: 400
+      y: 1700

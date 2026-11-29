@@ -1,0 +1,18 @@
+room: garden
+drawable: True
+clickable: False
+coord:
+  x: 590
+  y: -205
+  depth: 210
+size:
+  width: 10
+  height: 10
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wallTopConnect.2.png"
+    endless: True
+    time: 1
+param:
+  name: "gardenWallCon"

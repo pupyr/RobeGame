@@ -1,0 +1,18 @@
+room: corridor
+drawable: True
+clickable: False
+coord:
+  x: -610
+  y: -510
+  depth: -50
+size:
+  width: 1700
+  height: 3000
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/grass.png"
+    endless: True
+    time: 1
+param:
+  name: "corridorFloor"

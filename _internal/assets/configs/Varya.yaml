@@ -1,0 +1,21 @@
+room: childrenRoom
+drawable: True
+clickable: True
+coord:
+  x: 330
+  y: 200
+  depth: 160
+size:
+  width: 300
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/Varya.png"
+    endless: True
+    time: 1
+param:
+  name: Varya
+stepPoint: 14
+minigame:
+  Varya_answer

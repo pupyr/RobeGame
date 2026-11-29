@@ -1,0 +1,18 @@
+room: garden
+drawable: True
+clickable: False
+coord:
+  x: 30
+  y: -150
+  depth: 3
+size:
+  width: 150
+  height: 400
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/tree.png"
+    endless: True
+    time: 1
+param:
+  name: tree

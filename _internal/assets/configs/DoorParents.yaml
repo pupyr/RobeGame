@@ -1,0 +1,23 @@
+room: corridor
+drawable: True
+clickable: False
+coord:
+  x: 315
+  y: 200
+  depth: 230
+size:
+  width: 100
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/door.side.empty.png"
+    endless: True
+    time: 1
+  open:
+    imgs:
+      0: "assets/imgs/door.side.opening.png"
+    endless: True
+    time: 1
+param:
+  name: "doorParents"

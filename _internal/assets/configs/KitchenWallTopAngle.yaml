@@ -1,0 +1,19 @@
+room: kitchen
+drawable: True
+clickable: False
+coord:
+  x: 600
+  y: 595
+  depth: 520
+size:
+  width: 10
+  height: 10
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/wallTopAngle.4.png"
+    endless: True
+    time: 1
+    inverse: True
+param:
+  name: "hallWallConnect"

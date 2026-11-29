@@ -1,0 +1,22 @@
+room: bathroom
+drawable: True
+clickable: True
+coord:
+  x: 5
+  y: -150
+  depth: 1
+size:
+  width: 300
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/bath.png"
+    endless: True
+    time: 1
+param:
+  name: bath
+minigame:
+  bathWhile
+stepPoint: 5
+taskName: "Папе нужно принять горячую ванну. Набери её до краев, но не перелей (bath)."

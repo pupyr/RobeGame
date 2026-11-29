@@ -1,0 +1,21 @@
+name: bathroom
+size:
+  width: 400
+  height: 300
+coord:
+  x: -400
+  y: -1500
+  depth: -10
+doors:
+  corridor: doorCorridor
+walls:
+  - "corridorWallFront"
+  - "doorCorridor"
+  - "corridorWallFrontTop"
+wallTop:
+  corridor:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4

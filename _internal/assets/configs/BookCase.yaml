@@ -1,0 +1,18 @@
+room: library
+drawable: True
+clickable: False
+coord:
+  x: 10
+  y: -150
+  depth: 3
+size:
+  width: 300
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/bookCase.png"
+    endless: True
+    time: 1
+param:
+  name: bookCase

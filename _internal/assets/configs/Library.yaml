@@ -1,0 +1,9 @@
+name: library
+size:
+  width: 600
+  height: 500
+coord:
+  x: 0
+  y: -500
+doors:
+  corridor: doorLibrary

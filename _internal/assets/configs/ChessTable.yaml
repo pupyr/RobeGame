@@ -1,0 +1,18 @@
+room: library
+drawable: True
+clickable: False
+coord:
+  x: 70
+  y: 140
+  depth: 3
+size:
+  width: 200
+  height: 140
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/chessTable.png"
+    endless: True
+    time: 1
+param:
+  name: chessTable

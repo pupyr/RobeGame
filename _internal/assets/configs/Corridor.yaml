@@ -1,0 +1,14 @@
+name: corridor
+size:
+  width: 400
+  height: 1800
+coord:
+  x: -400
+  y: -1200
+  depth: 1
+doors:
+  bathroom: doorCorridor
+  childrenRoom: doorChildren
+  garden: doorGarden
+  paentsRoom: doorParents
+  library: doorLibrary

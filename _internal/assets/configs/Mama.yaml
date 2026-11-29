@@ -1,0 +1,22 @@
+room: kitchen
+drawable: True
+clickable: True
+coord:
+  x: 450
+  y: 250
+  depth: 5
+size:
+  width: 100
+  height: 200
+images:
+  default: 
+    imgs:
+      0: "assets/imgs/Mama.png"
+    endless: True
+    time: 1
+    inverse: True
+param:
+  name: Mama
+minigame:
+  Mama_answer
+stepPoint: 6
