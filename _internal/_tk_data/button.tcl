@@ -4,9 +4,9 @@
 # checkbutton, and radiobutton widgets and provides procedures
 # that help in implementing those bindings.
 #
-# Copyright (c) 1992-1994 The Regents of the University of California.
-# Copyright (c) 1994-1996 Sun Microsystems, Inc.
-# Copyright (c) 2002 ActiveState Corporation.
+# Copyright © 1992-1994 The Regents of the University of California.
+# Copyright © 1994-1996 Sun Microsystems, Inc.
+# Copyright © 2002 ActiveState Corporation.
 #
 # See the file "license.terms" for information on usage and redistribution
 # of this file, and for a DISCLAIMER OF ALL WARRANTIES.
@@ -21,7 +21,7 @@ if {[tk windowingsystem] eq "aqua"} {
     bind Radiobutton <Enter> {
 	tk::ButtonEnter %W
     }
-    bind Radiobutton <1> {
+    bind Radiobutton <Button-1> {
 	tk::ButtonDown %W
     }
     bind Radiobutton <ButtonRelease-1> {
@@ -30,7 +30,7 @@ if {[tk windowingsystem] eq "aqua"} {
     bind Checkbutton <Enter> {
 	tk::ButtonEnter %W
     }
-    bind Checkbutton <1> {
+    bind Checkbutton <Button-1> {
 	tk::ButtonDown %W
     }
     bind Checkbutton <ButtonRelease-1> {
@@ -41,16 +41,16 @@ if {[tk windowingsystem] eq "aqua"} {
     }
 }
 if {"win32" eq [tk windowingsystem]} {
-    bind Checkbutton <equal> {
+    bind Checkbutton <=> {
 	tk::CheckRadioInvoke %W select
     }
-    bind Checkbutton <plus> {
+    bind Checkbutton <+> {
 	tk::CheckRadioInvoke %W select
     }
     bind Checkbutton <minus> {
 	tk::CheckRadioInvoke %W deselect
     }
-    bind Checkbutton <1> {
+    bind Checkbutton <Button-1> {
 	tk::CheckRadioDown %W
     }
     bind Checkbutton <ButtonRelease-1> {
@@ -63,7 +63,7 @@ if {"win32" eq [tk windowingsystem]} {
 	tk::ButtonLeave %W
     }
 
-    bind Radiobutton <1> {
+    bind Radiobutton <Button-1> {
 	tk::CheckRadioDown %W
     }
     bind Radiobutton <ButtonRelease-1> {
@@ -84,10 +84,10 @@ if {"x11" eq [tk windowingsystem]} {
 	    tk::CheckRadioInvoke %W
 	}
     }
-    bind Checkbutton <1> {
+    bind Checkbutton <Button-1> {
 	tk::CheckInvoke %W
     }
-    bind Radiobutton <1> {
+    bind Radiobutton <Button-1> {
 	tk::CheckRadioInvoke %W
     }
     bind Checkbutton <Enter> {
@@ -110,6 +110,10 @@ bind Checkbutton <space> {
 bind Radiobutton <space> {
     tk::CheckRadioInvoke %W
 }
+# Alt-space opens the window menu on Windows. [Bug 1692755]
+bind Button <Alt-space> {# nothing}
+bind Checkbutton <Alt-space> {# nothing}
+bind Radiobutton <Alt-space> {# nothing}
 bind Button <<Invoke>> {
     tk::ButtonInvoke %W
 }
@@ -127,7 +131,7 @@ bind Button <Enter> {
 bind Button <Leave> {
     tk::ButtonLeave %W
 }
-bind Button <1> {
+bind Button <Button-1> {
     tk::ButtonDown %W
 }
 bind Button <ButtonRelease-1> {
@@ -239,7 +243,8 @@ proc ::tk::ButtonDown w {
 
 # ::tk::ButtonUp --
 # The procedure below is invoked when the mouse button is released
-# in a button widget.  It restores the button's relief and invokes
+# in a button widget.  It restores the button's relief (or sets it to
+# the -overrelief value if the mouse is still in the button) and invokes
 # the command as long as the mouse hasn't left the button.
 #
 # Arguments:
@@ -258,6 +263,16 @@ proc ::tk::ButtonUp w {
 		$w configure -relief $Priv($w,relief)
 	    }
 	    unset -nocomplain Priv($w,relief) Priv($w,prelief)
+	}
+
+	# If the mouse is still in the button, set the relief to the
+	# -overrelief value, as on entry. [Bug 1100518]
+
+	if {$Priv(window) eq $w && [$w cget -state] ne "disabled"
+		&& [set over [$w cget -overrelief]] ne ""} {
+	    set Priv($w,relief) [$w cget -relief]
+	    $w configure -relief $over
+	    set Priv($w,prelief) $over
 	}
 
 	# Clean up the after event from the auto-repeater
@@ -422,7 +437,8 @@ proc ::tk::ButtonDown w {
 
 # ::tk::ButtonUp --
 # The procedure below is invoked when the mouse button is released
-# in a button widget.  It restores the button's relief and invokes
+# in a button widget.  It restores the button's relief (or sets it to
+# the -overrelief value if the mouse is still in the button) and invokes
 # the command as long as the mouse hasn't left the button.
 #
 # Arguments:
@@ -441,6 +457,16 @@ proc ::tk::ButtonUp w {
 		$w configure -relief $Priv($w,relief)
 	    }
 	    unset -nocomplain Priv($w,relief) Priv($w,prelief)
+	}
+
+	# If the mouse is still in the button, set the relief to the
+	# -overrelief value, as on entry. [Bug 1100518]
+
+	if {$Priv(window) eq $w && [$w cget -state] ne "disabled"
+		&& [set over [$w cget -overrelief]] ne ""} {
+	    set Priv($w,relief) [$w cget -relief]
+	    $w configure -relief $over
+	    set Priv($w,prelief) $over
 	}
 
 	# Clean up the after event from the auto-repeater
@@ -548,7 +574,8 @@ proc ::tk::ButtonDown w {
 
 # ::tk::ButtonUp --
 # The procedure below is invoked when the mouse button is released
-# in a button widget.  It restores the button's relief and invokes
+# in a button widget.  It restores the button's relief (or sets it to
+# the -overrelief value if the mouse is still in the button) and invokes
 # the command as long as the mouse hasn't left the button.
 #
 # Arguments:
@@ -568,6 +595,16 @@ proc ::tk::ButtonUp w {
 		$w configure -relief $Priv($w,relief)
 	    }
 	    unset -nocomplain Priv($w,relief) Priv($w,prelief)
+	}
+
+	# If the mouse is still in the button, set the relief to the
+	# -overrelief value, as on entry. [Bug 1100518]
+
+	if {$Priv(window) eq $w && [$w cget -state] ne "disabled"
+		&& [set over [$w cget -overrelief]] ne ""} {
+	    set Priv($w,relief) [$w cget -relief]
+	    $w configure -relief $over
+	    set Priv($w,prelief) $over
 	}
 
 	# Clean up the after event from the auto-repeater
@@ -752,9 +789,9 @@ proc ::tk::CheckLeave {w} {
     # has not changed it in the meantime.
 
     if {![$w cget -indicatoron] && [info exist Priv($w,selectcolor)]} {
-        if {[$w cget -selectcolor] eq $Priv($w,selectcolor)
-                || ([info exist Priv($w,aselectcolor)] &&
-                    [$w cget -selectcolor] eq $Priv($w,aselectcolor))} {
+	if {[$w cget -selectcolor] eq $Priv($w,selectcolor)
+		|| ([info exist Priv($w,aselectcolor)] &&
+		    [$w cget -selectcolor] eq $Priv($w,aselectcolor))} {
 	    $w configure -selectcolor $Priv($w,selectcolor)
 	}
     }

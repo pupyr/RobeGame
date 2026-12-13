@@ -4,10 +4,10 @@
 # It also implements keyboard traversal of menus and implements a few
 # other utility procedures related to menus.
 #
-# Copyright (c) 1992-1994 The Regents of the University of California.
-# Copyright (c) 1994-1997 Sun Microsystems, Inc.
-# Copyright (c) 1998-1999 Scriptics Corporation.
-# Copyright (c) 2007 Daniel A. Steffen <das@users.sourceforge.net>
+# Copyright © 1992-1994 The Regents of the University of California.
+# Copyright © 1994-1997 Sun Microsystems, Inc.
+# Copyright © 1998-1999 Scriptics Corporation.
+# Copyright © 2007 Daniel A. Steffen <das@users.sourceforge.net>
 #
 # See the file "license.terms" for information on usage and redistribution
 # of this file, and for a DISCLAIMER OF ALL WARRANTIES.
@@ -41,6 +41,9 @@
 # postedMb -		Name of the menubutton whose menu is currently
 #			posted, or an empty string if nothing is posted
 #			A grab is set on this widget.
+# pressed -		The window (menubutton or menu) and the root
+#			coordinates of the last button press which could
+#			post a menu, until the button is released.
 # relief -		Used to save the original relief of the current
 #			menubutton.
 # window -		When the mouse is over a menu, this holds the
@@ -90,6 +93,7 @@ bind Menubutton <Leave> {
 }
 bind Menubutton <Button-1> {
     if {$tk::Priv(inMenubutton) ne ""} {
+	set tk::Priv(pressed) [list %W %X %Y]
 	tk::MbPost $tk::Priv(inMenubutton) %X %Y
     }
 }
@@ -142,7 +146,7 @@ bind Menu <Button> {
     tk::MenuButtonDown %W
 }
 bind Menu <ButtonRelease> {
-   tk::MenuInvoke %W 1
+    tk::MenuButtonUp %W %X %Y
 }
 bind Menu <space> {
     tk::MenuInvoke %W 0
@@ -182,6 +186,18 @@ if {[tk windowingsystem] eq "x11"} {
     }
 
     bind all <F10> {
+	tk::FirstMenu %W
+    }
+} elseif {[tk windowingsystem] eq "win32"} {
+    # tk::WinMenuKey passes the key to Windows, for the native menubar
+    # and for system keys like Alt-F4. [Bug 2128087]
+    bind all <Alt-Key> {
+	if {![tk::TraverseToMenu %W %A]} {
+	    tk::WinMenuKey %W %N
+	}
+    }
+
+    bind Menubutton <F10> {
 	tk::FirstMenu %W
     }
 } else {
@@ -255,7 +271,7 @@ proc ::tk::MbPost {w {x {}} {y {}}} {
 	return
     }
     set menu [$w cget -menu]
-    if {$menu eq ""} {
+    if {$menu eq "" || ![winfo exists $menu]} {
 	return
     }
     set tearoff [expr {[tk windowingsystem] eq "x11" \
@@ -281,7 +297,7 @@ proc ::tk::MbPost {w {x {}} {y {}}} {
 
     set Priv(postedMb) $w
     set Priv(focus) [focus]
-    $menu activate none
+    $menu activate {}
     GenerateMenuSelect $menu
     update idletasks
 
@@ -291,8 +307,21 @@ proc ::tk::MbPost {w {x {}} {y {}}} {
 	MenuUnpost {}
 	return -options $opt $msg
     }
+    if {![winfo exists $menu]} {
+	# The menu was destroyed while it was posted, e.g. by the
+	# -postcommand, or on macOS while the native menu was shown.
+	# [Bug a4c72a04e3]
+	MenuUnpost {}
+	set Priv(postedMb) {}
+	return
+    }
 
     set Priv(tearoff) $tearoff
+    if {$tearoff == 0 && [tk windowingsystem] ne "x11"} {
+	# A native menu is already closed here. [Bug 2128087]
+	MenuUnpost {}
+	return
+    }
     if {$tearoff != 0 && [tk windowingsystem] ne "aqua"} {
 	focus $menu
 	if {[winfo viewable $w]} {
@@ -332,6 +361,7 @@ proc ::tk::MenuUnpost menu {
     # Unpost menu(s) and restore some stuff that's dependent on
     # what was posted.
 
+    unset -nocomplain Priv(pressed)
     after cancel [array get Priv menuActivatedTimer]
     unset -nocomplain Priv(menuActivated)
     after cancel [array get Priv menuDeactivatedTimer]
@@ -364,8 +394,8 @@ proc ::tk::MenuUnpost menu {
 		if {[winfo class $parent] ne "Menu" || ![winfo ismapped $parent]} {
 		    break
 		}
-		$parent activate none
-		$parent postcascade none
+		$parent activate {}
+		$parent postcascade {}
 		GenerateMenuSelect $parent
 		set type [$parent cget -type]
 		if {$type eq "menubar" || $type eq "tearoff"} {
@@ -408,7 +438,7 @@ proc ::tk::MenuUnpost menu {
 #
 # Arguments:
 # w -			The name of the menubutton widget.
-# upDown - 		"down" means button 1 is pressed, "up" means
+# upDown -		"down" means button 1 is pressed, "up" means
 #			it isn't.
 # rootx, rooty -	Coordinates of mouse, in (virtual?) root window.
 
@@ -416,6 +446,11 @@ proc ::tk::MbMotion {w upDown rootx rooty} {
     variable ::tk::Priv
 
     if {$Priv(inMenubutton) eq $w} {
+	return
+    }
+    # Only switch to another menubutton while a menu is posted; a binding
+    # script of the pressed menubutton may still be running. [Bug 680884]
+    if {$upDown eq "down" && $Priv(postedMb) eq ""} {
 	return
     }
     set new [winfo containing $rootx $rooty]
@@ -448,9 +483,10 @@ proc ::tk::MbMotion {w upDown rootx rooty} {
 proc ::tk::MbButtonUp w {
     variable ::tk::Priv
 
+    unset -nocomplain Priv(pressed)
     set menu [$w cget -menu]
     set tearoff [expr {[tk windowingsystem] eq "x11" || \
-	    ($menu ne "" && [$menu cget -type] eq "tearoff")}]
+	    ($menu ne "" && [winfo exists $menu] && [$menu cget -type] eq "tearoff")}]
     if {($tearoff != 0) && $Priv(postedMb) eq $w \
 	    && $Priv(inMenubutton) eq $w} {
 	MenuFirstEntry [$Priv(postedMb) cget -menu]
@@ -474,6 +510,12 @@ proc ::tk::MbButtonUp w {
 
 proc ::tk::MenuMotion {menu x y state} {
     variable ::tk::Priv
+    if {[MenuStillPressed $menu]} {
+	# The menu was posted under the pointer by the click which is
+	# still going on.  Do not activate the entry under the pointer
+	# until the pointer moves.
+	return
+    }
     if {$menu eq $Priv(window)} {
 	set activeindex [$menu index active]
 	if {[$menu cget -type] eq "menubar"} {
@@ -487,7 +529,6 @@ proc ::tk::MenuMotion {menu x y state} {
 	}
 	set index [$menu index @$x,$y]
 	if {[info exists Priv(menuActivated)] \
-		&& $index ne "none" \
 		&& $index >= 0 \
 		&& $index ne $activeindex} {
 	    set mode [option get $menu clickToFocus ClickToFocus]
@@ -502,7 +543,7 @@ proc ::tk::MenuMotion {menu x y state} {
 		} else {
 		    set Priv(menuDeactivatedTimer) \
 			[after $delay [list catch [list
-			    $menu postcascade none]]]
+			    $menu postcascade {}]]]
 		}
 	    }
 	}
@@ -527,11 +568,11 @@ proc ::tk::MenuMotion {menu x y state} {
 proc ::tk::MenuButtonDown menu {
     variable ::tk::Priv
 
+    set Priv(pressed) [list $menu {*}[winfo pointerxy $menu]]
     if {![winfo viewable $menu]} {
 	return
     }
-    set activeindex [$menu index active]
-    if {($activeindex eq "none") || ($activeindex < 0)} {
+    if {[$menu index active] < 0} {
 	if {[$menu cget -type] ne "menubar" } {
 	    set Priv(window) {}
 	}
@@ -589,8 +630,7 @@ proc ::tk::MenuButtonDown menu {
 proc ::tk::MenuLeave {menu rootx rooty state} {
     variable ::tk::Priv
     set Priv(window) {}
-    set activeindex [$menu index active]
-    if {($activeindex eq "none") || ($activeindex < 0)} {
+    if {[$menu index active] < 0} {
 	return
     }
     if {[$menu type active] eq "cascade" \
@@ -598,8 +638,66 @@ proc ::tk::MenuLeave {menu rootx rooty state} {
 		[$menu entrycget active -menu]} {
 	return
     }
-    $menu activate none
+    $menu activate {}
     GenerateMenuSelect $menu
+}
+
+# ::tk::MenuStillPressed --
+# Returns true if the menu was posted under the pointer by the click which
+# is still going on and the pointer has not moved since the press, i.e. the
+# pointer is over a menu other than the window which got the press, less
+# than 3 pixels from the position of the press.
+#
+# Arguments:
+# menu -		A menu window, used for the display of the pointer.
+# rootx, rooty -	Root coordinates of the pointer.  If omitted, the
+#			current position of the pointer is used.
+
+proc ::tk::MenuStillPressed {menu {rootx {}} {rooty {}}} {
+    variable ::tk::Priv
+
+    if {![info exists Priv(pressed)]} {
+	return 0
+    }
+    lassign $Priv(pressed) w x y
+    if {$rootx eq "" || $rooty eq ""} {
+	lassign [winfo pointerxy $menu] rootx rooty
+    }
+    set under [winfo containing -displayof $menu $rootx $rooty]
+    return [expr {$under ne "" && $under ne $w
+	    && [winfo class $under] eq "Menu"
+	    && abs($rootx - $x) < 3 && abs($rooty - $y) < 3}]
+}
+
+# ::tk::MenuButtonUp --
+# This procedure is invoked when a mouse button is released over a menu.
+# The release of the click which posted the menu is ignored if the menu
+# was posted under the pointer (e.g. it was moved to fit on the screen)
+# and the pointer has not moved, so that the menu stays posted instead of
+# invoking the entry which happens to be under the pointer.  Otherwise
+# the active entry is invoked.
+#
+# Arguments:
+# menu -		The menu window which got the event.  Because of the
+#			grab, it is not necessarily the window under the
+#			pointer.
+# rootx, rooty -	Root coordinates of the mouse.
+
+proc ::tk::MenuButtonUp {menu rootx rooty} {
+    variable ::tk::Priv
+
+    if {[info exists Priv(pressed)]} {
+	set stillPressed [MenuStillPressed $menu $rootx $rooty]
+	set w [lindex $Priv(pressed) 0]
+	unset Priv(pressed)
+	if {$stillPressed} {
+	    if {[winfo exists $w] && [winfo class $w] eq "TMenubutton"} {
+		ttk::menubutton::TransferGrab $w
+	    }
+	    return
+	}
+    }
+    MenuInvoke $menu 1
 }
 
 # ::tk::MenuInvoke --
@@ -620,8 +718,8 @@ proc ::tk::MenuInvoke {w buttonRelease} {
 	# dragged off the menu (possibly with a cascade posted) and
 	# released.  Unpost everything and quit.
 
-	$w postcascade none
-	$w activate none
+	$w postcascade {}
+	$w activate {}
 	event generate $w <<MenuSelect>>
 	MenuUnpost $w
 	return
@@ -634,7 +732,7 @@ proc ::tk::MenuInvoke {w buttonRelease} {
 	::tk::TearOffMenu $w
 	MenuUnpost $w
     } elseif {[$w cget -type] eq "menubar"} {
-	$w postcascade none
+	$w postcascade {}
 	set activeindex [$w index active]
 	set isCascade [string equal [$w type $activeindex] "cascade"]
 
@@ -643,7 +741,7 @@ proc ::tk::MenuInvoke {w buttonRelease} {
 	# checkbuttons/commands/etc. on menubars
 
 	if { $isCascade } {
-	    $w activate none
+	    $w activate {}
 	    event generate $w <<MenuSelect>>
 	}
 
@@ -657,8 +755,7 @@ proc ::tk::MenuInvoke {w buttonRelease} {
 	    uplevel #0 [list $w invoke $activeindex]
 	}
     } else {
-	set activeindex [$w index active]
-	if {($Priv(popup) eq "") || (($activeindex ne "none") && ($activeindex >= 0))} {
+	if {$Priv(popup) eq "" || [$w index active] >= 0} {
 	    MenuUnpost $w
 	}
 	uplevel #0 [list $w invoke active]
@@ -762,11 +859,11 @@ proc ::tk::MenuNextMenu {menu direction} {
 	set count -1
 	set m2 [winfo parent $menu]
 	if {[winfo class $m2] eq "Menu"} {
-	    $menu activate none
+	    $menu activate {}
 	    GenerateMenuSelect $menu
 	    tk_menuSetFocus $m2
 
-	    $m2 postcascade none
+	    $m2 postcascade {}
 
 	    if {[$m2 cget -type] ne "menubar"} {
 		return
@@ -802,7 +899,6 @@ proc ::tk::MenuNextMenu {menu direction} {
 	if {[winfo class $mb] eq "Menubutton" \
 		&& [$mb cget -state] ne "disabled" \
 		&& [$mb cget -menu] ne "" \
-		&& [[$mb cget -menu] index last] ne "none" \
 		&& [[$mb cget -menu] index last] >= 0} {
 	    break
 	}
@@ -826,13 +922,13 @@ proc ::tk::MenuNextMenu {menu direction} {
 
 proc ::tk::MenuNextEntry {menu count} {
     set last [$menu index last]
-    if {($last eq "none") || ($last < 0)} {
+    if {$last < 0} {
 	return
     }
     set length [expr {$last+1}]
     set quitAfter $length
     set activeindex [$menu index active]
-    if {($activeindex eq "none") || ($activeindex < 0)} {
+    if {$activeindex < 0} {
 	set i 0
     } else {
 	set i [expr {$activeindex + $count}]
@@ -896,7 +992,7 @@ proc ::tk::MenuNextEntry {menu count} {
 
 proc ::tk::MenuFind {w char} {
     set char [string tolower $char]
-    set windowlist [winfo child $w]
+    set windowlist [winfo children $w]
 
     foreach child $windowlist {
 	# Don't descend into other toplevels.
@@ -905,6 +1001,11 @@ proc ::tk::MenuFind {w char} {
 	}
 	if {[winfo class $child] eq "Menu" && \
 		[$child cget -type] eq "menubar"} {
+	    # Skip the original menu if it was created with "-type menubar";
+	    # its clone is the actual menubar of the toplevel. [Bug 223112]
+	    if {![winfo viewable $child]} {
+		continue
+	    }
 	    if {$char eq ""} {
 		return $child
 	    }
@@ -930,8 +1031,12 @@ proc ::tk::MenuFind {w char} {
 	}
 	switch -- [winfo class $child] {
 	    Menubutton {
-		set char2 [string index [$child cget -text] \
-			[$child cget -underline]]
+		if {[$child cget -underline] < 0} {
+		    set char2 ""
+		} else {
+		    set char2 [string index [$child cget -text] \
+			    [$child cget -underline]]
+		}
 		if {$char eq [string tolower $char2] || $char eq ""} {
 		    if {[$child cget -state] ne "disabled"} {
 			return $child
@@ -953,7 +1058,8 @@ proc ::tk::MenuFind {w char} {
 # ::tk::TraverseToMenu --
 # This procedure implements keyboard traversal of menus.  Given an
 # ASCII character "char", it looks for a menubutton with that character
-# underlined.  If one is found, it posts the menubutton's menu
+# underlined.  If one is found, it posts the menubutton's menu and
+# returns 1, otherwise it returns 0.
 #
 # Arguments:
 # w -				Window in which the key was typed (selects
@@ -965,29 +1071,35 @@ proc ::tk::MenuFind {w char} {
 proc ::tk::TraverseToMenu {w char} {
     variable ::tk::Priv
     if {![winfo exists $w] || $char eq ""} {
-	return
+	return 0
     }
     while {[winfo class $w] eq "Menu"} {
 	if {[$w cget -type] eq "menubar"} {
 	    break
 	} elseif {$Priv(postedMb) eq ""} {
-	    return
+	    return 0
 	}
 	set w [winfo parent $w]
     }
     set w [MenuFind [winfo toplevel $w] $char]
-    if {$w ne ""} {
-	if {[winfo class $w] eq "Menu"} {
-	    tk_menuSetFocus $w
-	    set Priv(window) $w
-	    SaveGrabInfo $w
-	    grab -global $w
-	    TraverseWithinMenu $w $char
-	} else {
-	    MbPost $w
-	    MenuFirstEntry [$w cget -menu]
-	}
+    if {$w eq ""} {
+	return 0
     }
+    if {[winfo class $w] eq "Menu"} {
+	if {[tk windowingsystem] ne "x11"} {
+	    # A native menubar handles the key itself.
+	    return 0
+	}
+	tk_menuSetFocus $w
+	set Priv(window) $w
+	SaveGrabInfo $w
+	grab -global $w
+	TraverseWithinMenu $w $char
+    } else {
+	MbPost $w
+	MenuFirstEntry [$w cget -menu]
+    }
+    return 1
 }
 
 # ::tk::FirstMenu --
@@ -1032,9 +1144,6 @@ proc ::tk::TraverseWithinMenu {w char} {
     }
     set char [string tolower $char]
     set last [$w index last]
-    if {$last eq "none"} {
-	return
-    }
     for {set i 0} {$i <= $last} {incr i} {
 	if {[catch {set char2 [string index \
 		[$w entrycget $i -label] [$w entrycget $i -underline]]}]} {
@@ -1073,15 +1182,15 @@ proc ::tk::MenuFirstEntry menu {
     if {$menu eq ""} {
 	return
     }
+    if {[tk windowingsystem] ne "x11" && ![winfo ismapped $menu]} {
+	# A native menu which is already closed.
+	return
+    }
     tk_menuSetFocus $menu
-    set activeindex [$menu index active]
-    if {($activeindex ne "none") && ($activeindex >= 0)} {
+    if {[$menu index active] >= 0} {
 	return
     }
     set last [$menu index last]
-    if {$last eq "none"} {
-	return
-    }
     for {set i 0} {$i <= $last} {incr i} {
 	if {([catch {set state [$menu entrycget $i -state]}] == 0) \
 		&& $state ne "disabled" && [$menu type $i] ne "tearoff"} {
@@ -1121,9 +1230,6 @@ proc ::tk::MenuFindName {menu s} {
 	return $i
     }
     set last [$menu index last]
-    if {$last eq "none"} {
-	return ""
-    }
     for {set i 0} {$i <= $last} {incr i} {
 	if {![catch {$menu entrycget $i -label} label]} {
 	    if {$label eq $s} {
@@ -1132,6 +1238,44 @@ proc ::tk::MenuFindName {menu s} {
 	}
     }
     return ""
+}
+
+# ::tk::MenuPullDownPosition --
+# Returns the root coordinates at which the pull-down menu of a menubutton is
+# to be posted.  Normally this is just below the menubutton.  If the menu does
+# not fit there, it is posted above the menubutton, as on the other platforms.
+# If it fits neither below nor above, it is moved into the screen by the
+# platform code and then covers the pointer, so it is moved aside instead.
+# Otherwise the release of the click which posts the menu would select the
+# entry which happens to be under the pointer.  [Bug 470331]
+#
+# Arguments:
+# button -		The menubutton.
+# menu -		The menu of the menubutton.
+# cx, cy -		Root coordinates of the click which posts the menu, or an
+#			empty string if it is posted from the keyboard.
+
+proc ::tk::MenuPullDownPosition {button menu cx cy} {
+    set x [winfo rootx $button]
+    set mw [winfo reqwidth $menu]
+    set mh [winfo reqheight $menu]
+    set top [winfo vrooty $button]
+    set bottom [expr {$top + [winfo vrootheight $button]}]
+    set y [expr {[winfo rooty $button] + [winfo height $button]}]
+    if {($y + $mh) > $bottom} {
+	if {([winfo rooty $button] - $mh) >= $top} {
+	    set y [expr {[winfo rooty $button] - $mh}]
+	} elseif {$cx ne "" && $cy ne ""} {
+	    set left [winfo vrootx $button]
+	    set right [expr {$left + [winfo vrootwidth $button]}]
+	    if {($cx + 1 + $mw) <= $right} {
+		set x [expr {$cx + 1}]
+	    } elseif {($cx - $mw) >= $left} {
+		set x [expr {$cx - $mw}]
+	    }
+	}
+    }
+    return [list $x $y]
 }
 
 # ::tk::PostMenubuttonMenu --
@@ -1192,19 +1336,12 @@ if {[tk windowingsystem] eq "aqua"} {
 		incr y [expr {-[winfo reqheight $menu]}]
 		# if we go offscreen to the top, show as 'below'
 		if {$y < [winfo vrooty $button]} {
-		    set y [expr {[winfo vrooty $button] + [winfo rooty $button]\
-			   + [winfo reqheight $button]}]
+		    set y [expr {[winfo rooty $button] + [winfo height $button]}]
 		}
 		set entry {}
 	    }
 	    below {
-		incr y [winfo height $button]
-		# if we go offscreen to the bottom, show as 'above'
-		set mh [winfo reqheight $menu]
-		if {($y + $mh) > ([winfo vrooty $button] + [winfo vrootheight $button])} {
-		    set y [expr {[winfo vrooty $button] + [winfo vrootheight $button] \
-			   + [winfo rooty $button] - $mh}]
-		}
+		lassign [MenuPullDownPosition $button $menu $cx $cy] x y
 		set entry {}
 	    }
 	    left {
@@ -1214,18 +1351,18 @@ if {[tk windowingsystem] eq "aqua"} {
 		incr x [expr {[winfo width $button]}]
 	    }
 	    default {  # flush
-                if {[$button cget -indicatoron]} {
-                    if {$cx ne ""} {
-                        set x [expr {$cx - [winfo reqwidth $menu] / 2}]
-                        set l [font metrics [$menu cget -font] -linespace]
-                        set y [expr {$cy - $l/2 - 2}]
-                    } else {
-                        incr x [expr {([winfo width $button] - \
+		if {[$button cget -indicatoron]} {
+		    if {$cx ne ""} {
+			set x [expr {$cx - [winfo reqwidth $menu] / 2}]
+			set l [font metrics [$menu cget -font] -linespace]
+			set y [expr {$cy - $l/2 - 2}]
+		    } else {
+			incr x [expr {([winfo width $button] - \
 				[winfo reqwidth $menu])/ 2}]
-                    }
-                } else {
-                    incr y [winfo height $button]
-                }
+		    }
+		} else {
+		    lassign [MenuPullDownPosition $button $menu $cx $cy] x y
+		}
 	    }
 	}
 	PostOverPoint $menu $x $y $entry
@@ -1251,6 +1388,11 @@ if {[tk windowingsystem] ne "win32"} {
     proc ::tk::PostOverPoint {menu x y {entry {}}}  {
 	if {$entry ne ""} {
 	    $menu post $x $y $entry
+	    # The menu can be destroyed while it is posted, e.g. by the
+	    # -postcommand, or on macOS while the native menu is shown.
+	    if {![winfo exists $menu]} {
+		return
+	    }
 	    if {[$menu type $entry] ni {separator tearoff} &&
 		[$menu entrycget $entry -state] ne "disabled"} {
 		$menu activate $entry
@@ -1294,6 +1436,11 @@ if {[tk windowingsystem] ne "win32"} {
 	    }
 	}
 	$menu post $x $y
+	# The menu can be destroyed while it is posted, e.g. by the
+	# -postcommand.
+	if {![winfo exists $menu]} {
+	    return
+	}
 	if {$entry ne "" && [$menu entrycget $entry -state] ne "disabled"} {
 	    $menu activate $entry
 	    GenerateMenuSelect $menu
@@ -1368,20 +1515,43 @@ proc ::tk::GenerateMenuSelect {menu} {
 #			menu.
 # entry -		Index of a menu entry to center over (x,y).
 #			If omitted or specified as {}, then menu's
-#			upper-left corner goes at (x,y).
+#			upper-left corner goes at (x,y).  If the menu
+#			does not fit to the right of or below (x,y), it
+#			is posted to the left of or above it instead, if
+#			it fits there.
 
 proc ::tk_popup {menu x y {entry {}}} {
     variable ::tk::Priv
     if {$Priv(popup) ne "" || $Priv(postedMb) ne ""} {
 	tk::MenuUnpost {}
     }
+    if {$entry eq "" && [tk windowingsystem] eq "x11"} {
+	# Otherwise the menu would be moved over the point to fit on the
+	# screen, and the release of the click which popped it up would
+	# invoke the entry under the pointer.
+	$menu yposition last
+	set mw [winfo reqwidth $menu]
+	set mh [winfo reqheight $menu]
+	set left [winfo vrootx $menu]
+	set top [winfo vrooty $menu]
+	if {$x + $mw > $left + [winfo vrootwidth $menu] && $x - $mw >= $left} {
+	    incr x -$mw
+	}
+	if {$y + $mh > $top + [winfo vrootheight $menu] && $y - $mh >= $top} {
+	    incr y -$mh
+	}
+    }
     tk::PostOverPoint $menu $x $y $entry
-    if {[tk windowingsystem] eq "x11" && [winfo viewable $menu]} {
+    if {[tk windowingsystem] eq "x11" && [winfo exists $menu]
+	    && [winfo viewable $menu]} {
 	tk::SaveGrabInfo $menu
 	grab -global $menu
 	set Priv(popup) $menu
 	set Priv(window) $menu
 	set Priv(menuActivated) 1
 	tk_menuSetFocus $menu
+	# Ignore the release of the click which popped up the menu if it
+	# was moved under the pointer (see tk::MenuButtonUp).
+	set Priv(pressed) [list {} {*}[winfo pointerxy $menu]]
     }
 }
